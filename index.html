@@ -4544,6 +4544,13 @@
         return 'ko';
       }
 
+      /* 어드민에서 Enter로 줄바꿈한 텍스트를 공개 화면에 그대로 줄바꿈으로 보이게 해주는 헬퍼.
+         저장은 원문(\n 포함) 그대로 하고, 화면에 뿌릴 때만 \n -> <br>로 바꿔준다.
+         이미 <br>를 직접 쳐둔 기존 글도 그대로 보존됨(변환 대상이 아니므로). */
+      function nl2br(str) {
+        return String(str == null ? '' : str).replace(/\r\n|\r|\n/g, '<br>');
+      }
+
       function showToast(msgObj) {
         const el = document.getElementById('toast-box');
         if (!el) return;
@@ -4575,7 +4582,7 @@
             '<div class="journey-card">' +
               '<svg class="icon" viewBox="0 0 48 48" fill="none">' + item.icon + '</svg>' +
               '<h4>' + item.title[lang] + '</h4>' +
-              '<p>' + item.text[lang] + '</p>' +
+              '<p>' + nl2br(item.text[lang]) + '</p>' +
             '</div>'
           );
         }).join('');
@@ -4590,8 +4597,8 @@
           const eyebrowHtml = h.eyebrow[lang] ? '<div class="hero-eyebrow">' + h.eyebrow[lang] + '</div>' : '';
           textRoot.innerHTML =
             eyebrowHtml +
-            '<h1>' + h.headingHtml[lang] + '</h1>' +
-            '<p class="lede">' + h.lede[lang] + '</p>';
+            '<h1>' + nl2br(h.headingHtml[lang]) + '</h1>' +
+            '<p class="lede">' + nl2br(h.lede[lang]) + '</p>';
         }
         const img = document.getElementById('hero-banner-img');
         if (img) {
@@ -4610,7 +4617,7 @@
         const el = document.getElementById('mission-vision-root');
         if (!el) return;
         const lang = getLang();
-        el.innerHTML = '<p>' + SITE_DATA.missionVision[lang] + '</p>';
+        el.innerHTML = '<p>' + nl2br(SITE_DATA.missionVision[lang]) + '</p>';
       }
 
       /* 1d. 홈 화면 "사역 여정과 계획" 3단계 스토리 섹션 렌더링
@@ -4658,7 +4665,7 @@
               '<div class="mp2-icon-box"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true">' + it.icon + '</svg></div>' +
               '<div class="mp2-tag">' + (it.tag ? it.tag[lang] : '') + '</div>' +
               '<h4>' + it.title[lang] + '</h4>' +
-              '<p>' + it.text[lang] + '</p>' +
+              '<p>' + nl2br(it.text[lang]) + '</p>' +
             '</div>'
           );
         }).join('');
@@ -4669,7 +4676,7 @@
               '<div class="mp2-icon-box">' + mp2Icon(MP2_PILLAR_ICONS[i] || MP2_PILLAR_ICONS[0]) + '</div>' +
               '<div class="mp2-pillar-num">PILLAR 0' + (i + 1) + '</div>' +
               '<h4>' + p.title[lang] + '</h4>' +
-              '<p>' + p.text[lang] + '</p>' +
+              '<p>' + nl2br(p.text[lang]) + '</p>' +
             '</div>'
           );
         }).join('');
@@ -4679,7 +4686,7 @@
             '<div class="mp2-kw-card">' +
               '<div class="mp2-icon-box">' + mp2Icon(MP2_KW_ICONS[i] || MP2_KW_ICONS[0], 18) + '</div>' +
               '<h5>' + k.word[lang] + '</h5>' +
-              '<p>' + k.desc[lang] + '</p>' +
+              '<p>' + nl2br(k.desc[lang]) + '</p>' +
             '</div>'
           );
         }).join('');
@@ -4687,8 +4694,8 @@
         root.innerHTML =
           '<div class="mp2-head">' +
             '<div class="mp2-eyebrow">' + mj.eyebrow[lang] + '</div>' +
-            '<h2 class="mp2-headline">' + mj.headline[lang] + '</h2>' +
-            '<p class="mp2-lead">' + mj.lead[lang] + '</p>' +
+            '<h2 class="mp2-headline">' + nl2br(mj.headline[lang]) + '</h2>' +
+            '<p class="mp2-lead">' + nl2br(mj.lead[lang]) + '</p>' +
             '<div class="mp2-overview">' + overviewHtml + '</div>' +
           '</div>' +
 
@@ -4696,7 +4703,7 @@
             '<div class="mp2-stage-head">' +
               '<div class="mp2-badge">' + mj.stage1.badge[lang] + '</div>' +
               '<h3 class="mp2-stage-title">' + mj.stage1.title[lang] + '</h3>' +
-              '<p class="mp2-stage-desc">' + mj.stage1.desc[lang] + '</p>' +
+              '<p class="mp2-stage-desc">' + nl2br(mj.stage1.desc[lang]) + '</p>' +
             '</div>' +
             '<div class="mp2-prep-grid">' + prepHtml + '</div>' +
           '</article>' +
@@ -4705,11 +4712,11 @@
             '<div class="mp2-stage-head">' +
               '<div class="mp2-badge">' + mj.stage2.badge[lang] + '</div>' +
               '<h3 class="mp2-stage-title">' + mj.stage2.title[lang] + '</h3>' +
-              '<p class="mp2-stage-desc">' + mj.stage2.desc[lang] + '</p>' +
+              '<p class="mp2-stage-desc">' + nl2br(mj.stage2.desc[lang]) + '</p>' +
             '</div>' +
             '<div class="mp2-bridge-panel">' +
               '<div class="mp2-pillar-list">' + pillarHtml + '</div>' +
-              '<div class="mp2-bam-note">' + mj.stage2.note[lang] + '</div>' +
+              '<div class="mp2-bam-note">' + nl2br(mj.stage2.note[lang]) + '</div>' +
             '</div>' +
           '</article>' +
 
@@ -4717,7 +4724,7 @@
             '<div class="mp2-stage-head">' +
               '<div class="mp2-badge">' + mj.stage3.badge[lang] + '</div>' +
               '<h3 class="mp2-stage-title">' + mj.stage3.title[lang] + '</h3>' +
-              '<p class="mp2-stage-desc">' + mj.stage3.desc[lang] + '</p>' +
+              '<p class="mp2-stage-desc">' + nl2br(mj.stage3.desc[lang]) + '</p>' +
             '</div>' +
             '<div class="mp2-dest-card">' +
               '<div class="mp2-dest-visual">' +
@@ -4725,7 +4732,7 @@
                 '<div class="mp2-dest-coords">RESERVA INDÍGENA CHIRRIPÓ · TURRIALBA, CARTAGO &nbsp;·&nbsp; 9°44′N 83°29′W</div>' +
               '</div>' +
               '<div class="mp2-kw-grid">' + kwHtml + '</div>' +
-              '<div class="mp2-dest-footer">' + mj.stage3.quote[lang] + '</div>' +
+              '<div class="mp2-dest-footer">' + nl2br(mj.stage3.quote[lang]) + '</div>' +
             '</div>' +
           '</article>';
 
@@ -4759,7 +4766,7 @@
         if (!el) return;
         const lang = getLang();
         const pb = SITE_DATA.partnerBanner;
-        el.innerHTML = '<h2>' + pb.headingHtml[lang] + '</h2><p>' + pb.textHtml[lang] + '</p>';
+        el.innerHTML = '<h2>' + nl2br(pb.headingHtml[lang]) + '</h2><p>' + nl2br(pb.textHtml[lang]) + '</p>';
       }
 
       /* 1f. 소개 페이지 로드맵 타임라인 렌더링 */
@@ -4772,7 +4779,7 @@
             '<div class="timeline-item' + (item.done ? ' done' : '') + '">' +
               '<h4>' + item.stage[lang] + '</h4>' +
               '<h3>' + item.title[lang] + '</h3>' +
-              '<p>' + item.desc[lang] + '</p>' +
+              '<p>' + nl2br(item.desc[lang]) + '</p>' +
             '</div>'
           );
         }).join('');
@@ -4784,7 +4791,7 @@
           return (
             '<section class="section"><div class="wrap"><div class="section-head">' +
               '<div class="rule-title">' + (b.heading[lang] || '') + '</div>' +
-              '<p>' + (b.body[lang] || '') + '</p>' +
+              '<p>' + nl2br(b.body[lang] || '') + '</p>' +
             '</div></div></section>'
           );
         }
@@ -4795,7 +4802,7 @@
             '<section class="section"><div class="wrap">' + headingHtml +
               '<div class="cb-cards">' +
                 (b.cards || []).map(function (c) {
-                  return '<div class="cb-card"><h4>' + (c.title[lang] || '') + '</h4><p>' + (c.text[lang] || '') + '</p></div>';
+                  return '<div class="cb-card"><h4>' + (c.title[lang] || '') + '</h4><p>' + nl2br(c.text[lang] || '') + '</p></div>';
                 }).join('') +
               '</div>' +
             '</div></section>'
@@ -4805,7 +4812,7 @@
           return (
             '<section class="section"><div class="wrap cb-photo-wrap">' +
               (b.photo ? '<img src="' + b.photo + '" alt="">' : '') +
-              '<p>' + (b.caption[lang] || '') + '</p>' +
+              '<p>' + nl2br(b.caption[lang] || '') + '</p>' +
             '</div></section>'
           );
         }
@@ -4814,7 +4821,7 @@
             ? '<p class="cb-quote-source">— ' + (b.source[lang] || '') + '</p>' : '';
           return (
             '<section class="section alt"><div class="wrap cb-quote">' +
-              '<p class="cb-quote-text">“' + (b.text[lang] || '') + '”</p>' +
+              '<p class="cb-quote-text">“' + nl2br(b.text[lang] || '') + '”</p>' +
               sourceHtml +
             '</div></section>'
           );
@@ -4897,7 +4904,7 @@
                 '<div class="dc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none">' + cat.icon + '</svg></div>' +
                 '<h4>' + cat.title[lang] + '</h4>' +
                 '<div class="dc-tagline">' + cat.tagline[lang] + '</div>' +
-                '<p>' + cat.desc[lang] + '</p>' +
+                '<p>' + nl2br(cat.desc[lang]) + '</p>' +
                 useHtml +
                 badgeHtml +
                 '<div class="dc-toggle-hint"><span class="closed-label">' + seeWaysLabel + '</span><span class="open-label">' + hideLabel + '</span></div>' +
@@ -5121,7 +5128,7 @@
                 '<span class="blog-date">' + post.date + '</span>' +
               '</div>' +
               '<h4>' + post.title[lang] + '</h4>' +
-              '<p>' + post.summary[lang] + '</p>' +
+              '<p>' + nl2br(post.summary[lang]) + '</p>' +
               '<div class="blog-read-more">' + readText + '</div>' +
             '</div>' +
           '</article>'
@@ -5259,7 +5266,7 @@
           prayerEl.innerHTML =
             '<div class="modal-prayer-box">' +
               '<h4>🙏 ' + pHeading + '</h4>' +
-              '<p>' + post.prayer[lang] + '</p>' +
+              '<p>' + nl2br(post.prayer[lang]) + '</p>' +
             '</div>';
         } else {
           prayerEl.innerHTML = '';
