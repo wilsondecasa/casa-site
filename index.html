@@ -2557,6 +2557,11 @@
       .admin-row > * { min-width: 100%; }
     }
   </style>
+  <!-- 연출 엔진 + 사이트 테마 (2026-12-20): 관리자 "자유 편집" 섹션의 효과(나타나기·호버·배경 연출)와
+       "디자인 · 테마" 탭의 색/글꼴. 테마 CSS는 SITE_DATA.theme에서 만들어 아래 #casa-theme에 넣는다. -->
+  <link rel="stylesheet" href="gb-fx.css?v=20261220">
+  <script src="gb-fx.js?v=20261220"></script>
+  <style id="casa-theme"></style>
 </head>
 <body>
 
@@ -4897,8 +4902,56 @@
         }).join('');
       }
 
+      /* 1f-1. 사이트 테마 (2026-12-20, 관리자 "디자인 · 테마" 탭) — SITE_DATA.theme → CSS.
+         관리자 화면(#admin-root)은 테마 영향을 받지 않도록 공개 화면 요소에만 변수를 덮어쓴다.
+         forCanvas=true면 편집기 미리보기용(body 전체에 적용). */
+      window.__casaThemeCss = function (t, forCanvas) {
+        if (!t || !t.vars) return '';
+        var FONT_Q = {
+          'Noto Serif KR': 'Noto+Serif+KR:wght@400;700', 'Noto Sans KR': 'Noto+Sans+KR:wght@400;700',
+          'Gowun Batang': 'Gowun+Batang:wght@400;700', 'Gowun Dodum': 'Gowun+Dodum',
+          'Nanum Myeongjo': 'Nanum+Myeongjo:wght@400;700;800', 'Black Han Sans': 'Black+Han+Sans',
+          'Playfair Display': 'Playfair+Display:wght@400;700&family=Noto+Serif+KR:wght@400;700'
+        };
+        var STACK = {
+          'Noto Serif KR': "'Noto Serif KR',serif", 'Noto Sans KR': "'Noto Sans KR',sans-serif",
+          'Gowun Batang': "'Gowun Batang',serif", 'Gowun Dodum': "'Gowun Dodum',sans-serif",
+          'Nanum Myeongjo': "'Nanum Myeongjo',serif", 'Black Han Sans': "'Black Han Sans',sans-serif",
+          'Playfair Display': "'Playfair Display','Noto Serif KR',serif"
+        };
+        var scope = forCanvas ? 'body' : 'body > :not(#admin-root)';
+        var out = [];
+        var fams = [];
+        [t.head, t.body].forEach(function (f) { if (f && FONT_Q[f] && fams.indexOf(FONT_Q[f]) < 0) fams.push(FONT_Q[f]); });
+        if (fams.length) out.push("@import url('https://fonts.googleapis.com/css2?family=" + fams.join('&family=') + "&display=swap');");
+        var decl = Object.keys(t.vars).filter(function (k) { return /^[a-z-]+$/.test(k) && /^#[0-9a-f]{3,8}$/i.test(t.vars[k]); })
+          .map(function (k) { return '--' + k + ':' + t.vars[k] + ';'; });
+        if (t.radius != null && isFinite(t.radius)) {
+          var r = +t.radius;
+          decl.push('--radius-s:' + Math.round(r * 0.75) + 'px;--radius-m:' + r + 'px;--radius-l:' + (r * 2) + 'px;');
+        }
+        out.push(scope + '{' + decl.join('') + '}');
+        if (t.vars.bg) {
+          out.push('body{background:' + t.vars.bg + ';}');
+          out.push('nav.main-nav{background:color-mix(in srgb, ' + t.vars.bg + ' 96%, transparent);}');
+        }
+        if (t.body && STACK[t.body]) out.push(scope + (forCanvas ? '' : ',' + scope + ' *:not(h1):not(h2):not(h3):not(h4):not(h5)') + '{font-family:' + STACK[t.body] + ';}');
+        if (t.head && STACK[t.head]) out.push(scope + ' :is(h1,h2,h3,h4,h5,.rule-title){font-family:' + STACK[t.head] + ';}');
+        return out.join('\n');
+      };
+      function applyCasaTheme() {
+        var el = document.getElementById('casa-theme');
+        if (el) el.textContent = window.__casaThemeCss((SITE_DATA && SITE_DATA.theme) || null, false);
+      }
+
       /* 1f-2. 관리자 "추가 섹션" (틀/템플릿 기반 자유 추가 블록) 렌더링 */
       function renderBlockHTML(b, lang) {
+        /* 2026-12-20: "자유 편집" 섹션 — 관리자 편집기(casa-builder.js)에서 끌어다 만든 HTML.
+           언어별 버전이 있으면 그걸, 없으면 공통(all) 버전을 보여준다. */
+        if (b.type === 'builder') {
+          const html = (b.html && (b.html[lang] || b.html.all)) || '';
+          return (b.css ? '<style>' + String(b.css).replace(/<\/style/gi, '<\\/style') + '</style>' : '') + html;
+        }
         if (b.type === 'textBanner') {
           return (
             '<section class="section"><div class="wrap"><div class="section-head">' +
@@ -5733,6 +5786,8 @@
         renderRoadmap();
         applySectionOrder('page-home', SITE_DATA.homeOrder, SITE_DATA.homeBlocks);
         applySectionOrder('page-about', SITE_DATA.aboutOrder, SITE_DATA.aboutBlocks);
+        applyCasaTheme();
+        if (window.gbFx) window.gbFx.refresh();
         renderFullConfession();
         renderBlogFilters();
         renderBlogGrid('news-grid-home', true);
@@ -5949,6 +6004,7 @@
         { id: 'homeabout', label: '홈 · 소개 문구' },
         { id: 'sections', label: '섹션 관리' },
         { id: 'donate', label: '후원 설정' },
+        { id: 'design', label: '디자인 · 테마' },
         { id: 'settings', label: '사이트 설정' }
       ];
 
@@ -5974,7 +6030,37 @@
         else if (activeTab === 'homeabout') renderHomeAboutPanel(el);
         else if (activeTab === 'sections') renderSectionsPanel(el);
         else if (activeTab === 'donate') renderDonatePanel(el);
+        else if (activeTab === 'design') renderDesignPanel(el);
         else renderSettingsPanel(el);
+      }
+
+      /* 2026-12-20: 끌어서 만드는 편집기 + 테마 패널은 casa-builder.js에 있다 — 관리자가 처음
+         열 때만 불러온다(방문자 화면은 이 파일을 받지 않음). */
+      let builderLoading = null;
+      function loadBuilder() {
+        if (window.CasaBuilder) return Promise.resolve();
+        if (builderLoading) return builderLoading;
+        builderLoading = new Promise(function (resolve, reject) {
+          const s = document.createElement('script');
+          s.src = 'casa-builder.js?v=20261220';
+          s.onload = resolve;
+          s.onerror = function () { builderLoading = null; reject(new Error('편집기 파일을 불러오지 못했습니다')); };
+          document.head.appendChild(s);
+        });
+        return builderLoading;
+      }
+      function renderDesignPanel(el) {
+        el.innerHTML = '<div class="admin-card"><p class="admin-card-desc">디자인 도구를 불러오는 중…</p></div>';
+        loadBuilder().then(function () {
+          if (activeTab !== 'design') return;
+          window.CasaBuilder.renderThemePanel(el, {
+            get: function () { return SITE_DATA.theme || null; },
+            set: function (t) {
+              if (t) SITE_DATA.theme = t; else delete SITE_DATA.theme;
+              return persist();
+            }
+          });
+        }).catch(function (e) { el.innerHTML = '<div class="admin-card"><p class="admin-card-desc">' + escapeHtml(e.message) + '</p></div>'; });
       }
 
       /* ==================== 1. 블로그 관리 ==================== */
@@ -6480,7 +6566,7 @@
         return 'blk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
       }
       function blockTypeLabel(type) {
-        return { textBanner: '텍스트 배너', cardGrid: '카드 그리드', photoCaption: '사진 + 설명', quote: '인용구 / 성경구절' }[type] || type;
+        return { textBanner: '텍스트 배너', cardGrid: '카드 그리드', photoCaption: '사진 + 설명', quote: '인용구 / 성경구절', builder: '자유 편집 (끌어서 만들기)' }[type] || type;
       }
       function defaultBlockData(type) {
         const empty3 = function () { return { ko: '', en: '', es: '' }; };
@@ -6501,6 +6587,9 @@
         }
         if (type === 'quote') {
           return { id: newBlockId(), type: type, text: empty3(), source: empty3() };
+        }
+        if (type === 'builder') {
+          return { id: newBlockId(), type: type, name: '', html: { all: '', ko: '', en: '', es: '' }, css: '' };
         }
         return { id: newBlockId(), type: type };
       }
@@ -6540,7 +6629,7 @@
               }).join('') +
             '</div>' +
             '<div class="admin-row" style="margin-top:14px;flex-wrap:wrap;">' +
-              ['textBanner', 'cardGrid', 'photoCaption', 'quote'].map(function (t) {
+              ['textBanner', 'cardGrid', 'photoCaption', 'quote', 'builder'].map(function (t) {
                 return '<button type="button" class="admin-ghost-btn" data-sb-add="' + pageKey + '" data-sb-type="' + t + '">+ ' + blockTypeLabel(t) + '</button>';
               }).join('') +
             '</div>' +
@@ -6603,6 +6692,14 @@
             ['ko', 'en', 'es'].map(function (lg) {
               return langPane(g, lg, '<div class="admin-field"><label>설명 문구</label><textarea id="' + g + '-caption-' + lg + '">' + escapeHtml(b.caption[lg]) + '</textarea></div>');
             }).join('');
+        } else if (b.type === 'builder') {
+          const hv = b.html || {};
+          const filled = [['all', '공통'], ['ko', '한국어'], ['en', 'English'], ['es', 'Español']].filter(function (x) { return (hv[x[0]] || '').trim(); })
+            .map(function (x) { return x[1]; });
+          fieldsHtml =
+            '<p class="admin-hint" style="margin:0 0 10px;">' + (b.name ? '<b>' + escapeHtml(b.name) + '</b> · ' : '') +
+              (filled.length ? '작성된 버전: ' + filled.join(', ') : '아직 비어 있어요. 편집기를 열어 블록을 끌어다 놓으세요.') + '</p>' +
+            '<button type="button" class="admin-save-btn" data-sb-builder="' + b.id + '" data-sb-page="' + pageKey + '">편집기 열기</button>';
         } else if (b.type === 'quote') {
           fieldsHtml =
             langTabsHTML(g) +
@@ -6626,15 +6723,48 @@
               '</div>' +
             '</div>' +
             fieldsHtml +
-            '<div style="margin-top:10px;">' +
+            (b.type === 'builder' ? '' : '<div style="margin-top:10px;">' +
               '<button type="button" class="admin-save-btn" data-sb-save="' + b.id + '" data-sb-type="' + b.type + '" data-sb-page="' + pageKey + '">이 섹션 저장</button>' +
               '<span class="admin-save-toast" id="' + g + '-toast">저장되었습니다</span>' +
-            '</div>' +
+            '</div>') +
           '</div>'
         );
       }
 
       function attachSectionsPanelEvents(el) {
+        /* 2026-12-20: "자유 편집" 섹션 → 끌어서 만드는 편집기(casa-builder.js) */
+        el.querySelectorAll('[data-sb-builder]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const pageKey = btn.getAttribute('data-sb-page');
+            const b = blocksArrayFor(pageKey).find(function (x) { return x.id === btn.getAttribute('data-sb-builder'); });
+            if (!b) return;
+            btn.disabled = true; btn.textContent = '편집기 불러오는 중…';
+            loadBuilder().then(function () {
+              return window.CasaBuilder.open({
+                block: b,
+                theme: SITE_DATA.theme || null,
+                uploadImage: function (file) {
+                  return compressImageFile(file, 1600, 0.82).then(function (d) { return uploadImageDataUrl(d, 'builder'); });
+                },
+                onSave: function (p) {
+                  const prev = { html: b.html, css: b.css, name: b.name };
+                  b.html = p.html; b.css = p.css; b.name = p.name;
+                  if (JSON.stringify(SITE_DATA).length > 950000) {
+                    b.html = prev.html; b.css = prev.css; b.name = prev.name;
+                    alert('사이트 데이터가 저장 한도(1MB)에 가까워 저장하지 않았어요. 사진은 붙여넣지 말고 업로드로 넣어 주세요.');
+                    return false;
+                  }
+                  persist();
+                  return true;
+                },
+                onClose: function () { renderSectionsPanel(el); }
+              });
+            }).catch(function (e) {
+              alert(e.message);
+            }).finally(function () { btn.disabled = false; btn.textContent = '편집기 열기'; });
+          });
+        });
+
         el.querySelectorAll('[data-sb-add]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             const pageKey = btn.getAttribute('data-sb-add');
