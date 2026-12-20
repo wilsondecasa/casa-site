@@ -6042,7 +6042,7 @@
         if (builderLoading) return builderLoading;
         builderLoading = new Promise(function (resolve, reject) {
           const s = document.createElement('script');
-          s.src = 'casa-builder.js?v=20261220b';
+          s.src = 'casa-builder.js?v=20261220c';
           s.onload = resolve;
           s.onerror = function () { builderLoading = null; reject(new Error('편집기 파일을 불러오지 못했습니다')); };
           document.head.appendChild(s);
@@ -6646,9 +6646,45 @@
               (i > 0 ? '<button type="button" class="admin-ghost-btn" data-sb-move="up" data-sb-id="' + entry.id + '" data-sb-page="' + pageKey + '">▲</button>' : '') +
               (i < total - 1 ? '<button type="button" class="admin-ghost-btn" data-sb-move="down" data-sb-id="' + entry.id + '" data-sb-page="' + pageKey + '">▼</button>' : '') +
               '<button type="button" class="admin-ghost-btn" data-sb-togglevis="' + entry.id + '" data-sb-page="' + pageKey + '">' + (visible ? '숨기기' : '다시 보이기') + '</button>' +
+              '<button type="button" class="admin-save-btn" style="margin:0;" data-sb-convert="' + entry.id + '" data-sb-page="' + pageKey + '">편집기로 고치기</button>' +
             '</div>' +
           '</div>'
         );
+      }
+
+      /* 2026-12-20: 기존 고정 섹션을 "지금 보이는 모습 그대로" 복사해 자유 편집 섹션으로 만든다.
+         원래 섹션은 지우지 않고 숨김 처리만 한다(언제든 다시 보이기 가능).
+         한국어/영어/스페인어 화면을 차례로 띄워 각각 복사한다. */
+      function snapshotFixedSection(secId) {
+        const btns = {};
+        document.querySelectorAll('#lang-switch [data-lang-btn]').forEach(function (b) { btns[b.getAttribute('data-lang-btn')] = b; });
+        const origLang = document.documentElement.getAttribute('data-lang') || 'ko';
+        const out = {};
+        ['ko', 'en', 'es'].forEach(function (lg) {
+          if (btns[lg]) btns[lg].click();
+          const src = document.querySelector('.page [data-sec-id="' + secId + '"]:not([data-sec-custom])');
+          if (!src) return;
+          const c = src.cloneNode(true);
+          c.removeAttribute('data-sec-id');
+          c.style.display = '';
+          if (!c.getAttribute('style')) c.removeAttribute('style');
+          /* JS가 id로 찾아 내용을 채우는 곳과 겹치지 않도록 id는 바꿔 둔다 */
+          c.querySelectorAll('[id]').forEach(function (n) { n.id = 'gbc-' + n.id; });
+          if (c.id) c.id = 'gbc-' + c.id;
+          c.querySelectorAll('[data-sec-id]').forEach(function (n) { n.removeAttribute('data-sec-id'); });
+          /* 사이트 자체 스크롤 등장 효과(mp2-reveal)는 편집기 효과로 바꾼다 */
+          c.querySelectorAll('.mp2-reveal').forEach(function (n) {
+            n.classList.remove('mp2-reveal', 'mp2-in');
+            n.setAttribute('data-gb-anim', 'slide-up');
+          });
+          out[lg] = c.outerHTML;
+        });
+        if (btns[origLang]) btns[origLang].click();
+        /* 세 언어 모습이 같으면 공통 하나로, 다르면 언어별로 따로 저장 */
+        if ((!out.en || out.en === out.ko) && (!out.es || out.es === out.ko)) {
+          return { all: out.ko || '', ko: '', en: '', es: '' };
+        }
+        return { all: '', ko: out.ko || '', en: out.en || '', es: out.es || '' };
       }
 
       function renderBlockEditorHTML(pageKey, b, entry, i, total) {
@@ -6731,7 +6767,57 @@
         );
       }
 
+      function openBuilderFor(el, pageKey, b) {
+        return loadBuilder().then(function () {
+          return window.CasaBuilder.open({
+            block: b,
+            theme: SITE_DATA.theme || null,
+            uploadImage: function (file) {
+              return compressImageFile(file, 1600, 0.82).then(function (d) { return uploadImageDataUrl(d, 'builder'); });
+            },
+            onSave: function (p) {
+              const prev = { html: b.html, css: b.css, name: b.name };
+              b.html = p.html; b.css = p.css; b.name = p.name;
+              if (JSON.stringify(SITE_DATA).length > 950000) {
+                b.html = prev.html; b.css = prev.css; b.name = prev.name;
+                alert('사이트 데이터가 저장 한도(1MB)에 가까워 저장하지 않았어요. 사진은 붙여넣지 말고 업로드로 넣어 주세요.');
+                return false;
+              }
+              persist();
+              return true;
+            },
+            onClose: function () { renderSectionsPanel(el); }
+          });
+        });
+      }
+
       function attachSectionsPanelEvents(el) {
+        /* 2026-12-20: 기존 고정 섹션 → 지금 모습 그대로 복사해 편집기로 */
+        el.querySelectorAll('[data-sb-convert]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const pageKey = btn.getAttribute('data-sb-page');
+            const secId = btn.getAttribute('data-sb-convert');
+            const label = fixedSectionLabel(pageKey, secId);
+            const dynamicNote = (secId === 'news-preview' || secId === 'roadmap')
+              ? '\n\n※ 이 섹션은 블로그 글/로드맵 데이터를 자동으로 보여주는 곳이라, 복사본은 지금 내용으로 고정돼요(새 글이 자동으로 안 올라와요).' : '';
+            if (!confirm('"' + label + '" 섹션을 지금 보이는 모습 그대로 복사해서 편집기로 엽니다.\n\n' +
+                '· 저장하면 사이트에는 고친 복사본이 보이고, 원래 섹션은 "숨김"으로 남아요(언제든 되돌릴 수 있어요).\n' +
+                '· 이후 이 섹션 글은 편집기에서 고쳐요("홈 · 소개 문구" 탭에서 고친 내용은 복사본에 반영되지 않아요).' + dynamicNote + '\n\n진행할까요?')) return;
+            const nb = defaultBlockData('builder');
+            nb.name = label + ' (기존 섹션에서)';
+            nb.html = snapshotFixedSection(secId);
+            nb.from = secId;
+            blocksArrayFor(pageKey).push(nb);
+            const ord = orderArrayFor(pageKey);
+            const idx = ord.findIndex(function (x) { return x.id === secId; });
+            if (idx > -1) ord[idx].visible = false;
+            ord.splice(idx > -1 ? idx + 1 : ord.length, 0, { id: nb.id, visible: true });
+            persist();
+            renderSectionsPanel(el);
+            openBuilderFor(el, pageKey, nb).catch(function (e) { alert(e.message); });
+          });
+        });
+
         /* 2026-12-20: "자유 편집" 섹션 → 끌어서 만드는 편집기(casa-builder.js) */
         el.querySelectorAll('[data-sb-builder]').forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -6739,27 +6825,8 @@
             const b = blocksArrayFor(pageKey).find(function (x) { return x.id === btn.getAttribute('data-sb-builder'); });
             if (!b) return;
             btn.disabled = true; btn.textContent = '편집기 불러오는 중…';
-            loadBuilder().then(function () {
-              return window.CasaBuilder.open({
-                block: b,
-                theme: SITE_DATA.theme || null,
-                uploadImage: function (file) {
-                  return compressImageFile(file, 1600, 0.82).then(function (d) { return uploadImageDataUrl(d, 'builder'); });
-                },
-                onSave: function (p) {
-                  const prev = { html: b.html, css: b.css, name: b.name };
-                  b.html = p.html; b.css = p.css; b.name = p.name;
-                  if (JSON.stringify(SITE_DATA).length > 950000) {
-                    b.html = prev.html; b.css = prev.css; b.name = prev.name;
-                    alert('사이트 데이터가 저장 한도(1MB)에 가까워 저장하지 않았어요. 사진은 붙여넣지 말고 업로드로 넣어 주세요.');
-                    return false;
-                  }
-                  persist();
-                  return true;
-                },
-                onClose: function () { renderSectionsPanel(el); }
-              });
-            }).catch(function (e) {
+            openBuilderFor(el, pageKey, b)
+            .catch(function (e) {
               alert(e.message);
             }).finally(function () { btn.disabled = false; btn.textContent = '편집기 열기'; });
           });

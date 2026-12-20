@@ -144,6 +144,7 @@
     '.cb-ov .gjs-field{background:#f6f5f1;}',
     '.cb-ov .gjs-sm-label,.cb-ov .gjs-label,.cb-ov .gjs-layer-name,.cb-ov .gjs-sm-sector-title{font-weight:500 !important;}',
     '.cb-ov .gjs-clm-tags{display:none;}',
+    '.cb-ov .gjs-cv-canvas{width:100%;height:100%;top:0;left:0;}',
     '.fx-box{padding:12px 14px 24px;font-size:13px;}',
     '.fx-note{color:#7a7564;line-height:1.55;margin:2px 0 12px;font-size:12.5px;}.fx-note b{color:#1d1d1b;}',
     '.fx-h{font-weight:700;font-size:12px;margin:18px 0 8px;padding-top:12px;border-top:1px solid #e3e0d8;}',
@@ -241,7 +242,8 @@
     var b = opts.block;
     var drafts = { all: '', ko: '', en: '', es: '' };
     Object.keys(drafts).forEach(function (k) { drafts[k] = (b.html && b.html[k]) || ''; });
-    var cur = 'all';
+    // A section copied from the live site keeps one version per language — open the Korean one.
+    var cur = (!drafts.all && drafts.ko) ? 'ko' : 'all';
     var ov = h('div', { class: 'cb-ov', role: 'dialog', 'aria-label': '자유 편집' });
     ov.innerHTML =
       '<div class="cb-top">' +
@@ -339,6 +341,8 @@
       if (!t) { t = d.createElement('style'); t.id = 'cb-theme-css'; d.head.appendChild(t); }
       t.textContent = window.__casaThemeCss ? window.__casaThemeCss(opts.theme, true) : '';
       d.documentElement.classList.add('gb-editing');
+      // the site shows [lang-ko]/[lang-en]/[lang-es] text by html[data-lang] — match the language being edited
+      d.documentElement.setAttribute('data-lang', cur === 'all' ? 'ko' : cur);
       d.documentElement.classList.remove('gb-fx');
       if (d.body) { d.body.style.overflowX = 'hidden'; }
     }
@@ -368,7 +372,9 @@
 
     editor.on('load', function () {
       editor.setStyle(b.css || '');
-      load('all');
+      langSel.value = cur;
+      langNote();
+      load(cur);
       baseline = JSON.stringify(out());
       renderFx();
     });
@@ -426,6 +432,15 @@
 
     // ---- top bar
     var langSel = q('.cb-lang');
+    function langNote() {
+      var others = ['ko', 'en', 'es'].filter(function (l) { return l !== cur && drafts[l]; });
+      var hint = q('.cb-hint');
+      var base = '왼쪽 블록을 끌어다 놓고, 글자는 더블클릭해서 고쳐요. <b>공통</b>에 만든 내용은 모든 언어에 보이고, <b>한국어만/English만/Español만</b>에 따로 만들면 그 언어에서는 그게 대신 보여요.';
+      hint.innerHTML = (cur !== 'all' && others.length)
+        ? '지금 <b>' + ({ ko: '한국어', en: 'English', es: 'Español' })[cur] + '</b> 화면을 고치고 있어요. 다른 언어(' + others.map(function (l) { return ({ ko: '한국어', en: 'English', es: 'Español' })[l]; }).join(', ') +
+          ')는 위 언어 선택에서 바꿔서 따로 고쳐요.'
+        : base;
+    }
     langSel.onchange = function () {
       var next = langSel.value;
       capture();
@@ -434,6 +449,7 @@
         drafts[next] = drafts.all;
       }
       cur = next;
+      langNote();
       load(cur);
     };
     ov.querySelectorAll('[data-dev]').forEach(function (btn) {
