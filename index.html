@@ -4559,8 +4559,23 @@
     };
 
     /* 다른 기기/탭에서 저장한 변경사항을 실시간으로 반영 (파이어베이스 모듈 스크립트가 onSnapshot으로 호출) */
+    /* 2026-12-20: 관리자 "페이지 편집 (전체 화면)" — 이 사이트를 iframe(?casaEdit=1)으로 띄워
+       그 위에서 고친다(casa-live-edit.js). 편집 중 초안을 화면에 반영하고, 저장할 때 Firestore로 보낸다. */
+    window.__casaEditMode = /[?&]casaEdit=1/.test(location.search);
+    window.__casaSetDraft = function (d) {
+      SITE_DATA = applySiteDataMigrations(JSON.parse(JSON.stringify(d)));
+      CASA_LAST_SYNCED_JSON = JSON.stringify(SITE_DATA);
+      if (window.__casaRefreshAll) window.__casaRefreshAll();
+    };
+    window.__casaCommitDraft = function (d) {
+      SITE_DATA = applySiteDataMigrations(JSON.parse(JSON.stringify(d)));
+      if (window.__casaRefreshAll) window.__casaRefreshAll();
+      return saveSiteData();
+    };
+
     window.__casaApplyRemoteUpdate = function (data) {
       if (!CASA_DATA_READY) return;
+      if (window.__casaEditMode) return; /* 편집 화면에서는 초안을 덮어쓰지 않음 */
       const incomingJSON = JSON.stringify(data);
       if (incomingJSON === CASA_LAST_SYNCED_JSON) return; /* 자기 자신의 저장이 메아리로 돌아온 것 — 무시 */
       SITE_DATA = applySiteDataMigrations(data);
@@ -4942,6 +4957,12 @@
       function applyCasaTheme() {
         var el = document.getElementById('casa-theme');
         if (el) el.textContent = window.__casaThemeCss((SITE_DATA && SITE_DATA.theme) || null, false);
+        /* 2026-12-20: "페이지 편집"에서 숨긴 요소들 (편집 화면에서는 흐리게 보여서 다시 켤 수 있음) */
+        var hid = document.getElementById('casa-hidden');
+        if (!hid) { hid = document.createElement('style'); hid.id = 'casa-hidden'; document.head.appendChild(hid); }
+        hid.textContent = ((SITE_DATA && SITE_DATA.hiddenEls) || []).filter(function (sel) { return typeof sel === 'string' && sel.indexOf('{') < 0 && sel.indexOf('<') < 0; }).map(function (sel) {
+          return 'html:not(.casa-editing) ' + sel + '{display:none !important;}\nhtml.casa-editing ' + sel + '{opacity:.3 !important;outline:2px dashed #e5484d !important;cursor:pointer !important;}';
+        }).join('\n');
       }
 
       /* 1f-2. 관리자 "추가 섹션" (틀/템플릿 기반 자유 추가 블록) 렌더링 */
@@ -5998,8 +6019,9 @@
       }
 
       /* ---------------- 탭 ---------------- */
-      let activeTab = 'posts';
+      let activeTab = 'live';
       const TABS = [
+        { id: 'live', label: '✏️ 페이지 편집' },
         { id: 'posts', label: '블로그 관리' },
         { id: 'homeabout', label: '홈 · 소개 문구' },
         { id: 'sections', label: '섹션 관리' },
@@ -6031,6 +6053,7 @@
         else if (activeTab === 'sections') renderSectionsPanel(el);
         else if (activeTab === 'donate') renderDonatePanel(el);
         else if (activeTab === 'design') renderDesignPanel(el);
+        else if (activeTab === 'live') renderLivePanel(el);
         else renderSettingsPanel(el);
       }
 
@@ -6049,6 +6072,60 @@
         });
         return builderLoading;
       }
+      /* 2026-12-20: 전체 화면 페이지 편집 (casa-live-edit.js) */
+      let liveLoading = null;
+      function loadLive() {
+        if (window.CasaLiveEdit) return Promise.resolve();
+        if (liveLoading) return liveLoading;
+        liveLoading = new Promise(function (resolve, reject) {
+          const s = document.createElement('script');
+          s.src = 'casa-live-edit.js?v=20261220';
+          s.onload = resolve;
+          s.onerror = function () { liveLoading = null; reject(new Error('편집 화면 파일을 불러오지 못했습니다')); };
+          document.head.appendChild(s);
+        });
+        return liveLoading;
+      }
+      function openLiveEditor() {
+        return Promise.all([loadBuilder(), loadLive()]).then(function () {
+          window.CasaLiveEdit.open({
+            data: SITE_DATA,
+            commit: function (draft) {
+              if (JSON.stringify(draft).length > 950000) {
+                alert('사이트 데이터가 저장 한도(1MB)에 가까워 저장하지 않았어요. 사진은 붙여넣지 말고 업로드로 넣어 주세요.');
+                return false;
+              }
+              return window.__casaCommitDraft(draft);
+            },
+            upload: function (file) {
+              return compressImageFile(file, 1600, 0.82).then(function (d) { return uploadImageDataUrl(d, 'live'); });
+            },
+            openBuilder: function (block, done) {
+              window.CasaBuilder.open({
+                block: block,
+                theme: SITE_DATA.theme || null,
+                uploadImage: function (file) { return compressImageFile(file, 1600, 0.82).then(function (d) { return uploadImageDataUrl(d, 'builder'); }); },
+                onSave: function (p) { block.html = p.html; block.css = p.css; block.name = p.name; done(); return true; }
+              });
+            },
+            onClose: function () { renderPanels(); }
+          });
+        });
+      }
+      function renderLivePanel(el) {
+        el.innerHTML =
+          '<div class="admin-card">' +
+            '<h3>페이지 편집 (전체 화면)</h3>' +
+            '<p class="admin-card-desc">실제 사이트 화면을 그대로 띄워 놓고 고쳐요. 글자를 클릭하면 바로 고쳐지고(고르는 언어만), 사진은 클릭해서 바꿔요. ' +
+              '섹션에 마우스를 올리면 순서 바꾸기·숨기기와 <b>＋ 섹션 추가</b>가 나와요. 필요 없는 요소는 <b>숨기기</b>로 감출 수 있어요(지워지지 않아요).</p>' +
+            '<button type="button" class="admin-save-btn" id="live-open-btn" style="font-size:15px;padding:12px 22px;">✏️ 전체 화면으로 편집 열기</button>' +
+          '</div>';
+        el.querySelector('#live-open-btn').onclick = function () {
+          const b = this; b.disabled = true; b.textContent = '불러오는 중…';
+          openLiveEditor().catch(function (e) { alert(e.message); }).finally(function () { b.disabled = false; b.textContent = '✏️ 전체 화면으로 편집 열기'; });
+        };
+      }
+
       function renderDesignPanel(el) {
         el.innerHTML = '<div class="admin-card"><p class="admin-card-desc">디자인 도구를 불러오는 중…</p></div>';
         loadBuilder().then(function () {

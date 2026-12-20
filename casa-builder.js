@@ -608,6 +608,7 @@
     open: open,
     renderThemePanel: renderThemePanel,
     presets: THEME_PRESETS,
+    blockList: function () { return blocks().map(function (b) { return { id: b.id, label: b.label, category: b.category, content: b.content }; }); },
     fonts: THEME_FONTS,
     current: null
   };
