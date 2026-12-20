@@ -328,7 +328,13 @@
       var d = cdoc();
       if (!d || !d.head) return;
       var s = d.getElementById('cb-site-css');
-      if (!s) { s = d.createElement('style'); s.id = 'cb-site-css'; d.head.appendChild(s); s.textContent = siteCss(); }
+      if (!s) {
+        s = d.createElement('style'); s.id = 'cb-site-css'; d.head.appendChild(s);
+        s.textContent = siteCss() +
+          '\n[data-gjs-type="wrapper"]{min-height:100vh;}' +
+          '\n[data-gjs-type="wrapper"]:empty::before{content:"← 왼쪽 블록을 이 화면으로 끌어다 놓으세요";display:block;margin:80px auto;max-width:420px;padding:40px 24px;' +
+          'border:2px dashed #c9c4b8;border-radius:14px;text-align:center;color:#8a8478;font:500 16px/1.6 "Noto Sans KR",sans-serif;}';
+      }
       var t = d.getElementById('cb-theme-css');
       if (!t) { t = d.createElement('style'); t.id = 'cb-theme-css'; d.head.appendChild(t); }
       t.textContent = window.__casaThemeCss ? window.__casaThemeCss(opts.theme, true) : '';
@@ -343,9 +349,13 @@
     }
     var baseline = '';
     function out() { return { html: editor.getHtml().replace(/^<body[^>]*>/i, '').replace(/<\/body>\s*$/i, ''), css: editor.getCss({ avoidProtected: true }) || '' }; }
+    var STARTER =
+      '<section class="section"><div class="wrap"><div class="section-head"><div class="rule-title">새 섹션 제목</div>' +
+      '<p>여기를 더블클릭해서 글을 고치세요. 왼쪽 블록을 끌어다 놓으면 사진·카드·버튼을 더할 수 있어요.</p></div></div></section>';
     function load(lang) {
       editor.select(null);
-      editor.setComponents(drafts[lang] || '');
+      var isNew = lang === 'all' && !drafts.all && !drafts.ko && !drafts.en && !drafts.es;
+      editor.setComponents(isNew ? STARTER : (drafts[lang] || ''));
       editor.UndoManager.clear();
       refreshFx();
     }

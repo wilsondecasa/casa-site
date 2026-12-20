@@ -6042,7 +6042,7 @@
         if (builderLoading) return builderLoading;
         builderLoading = new Promise(function (resolve, reject) {
           const s = document.createElement('script');
-          s.src = 'casa-builder.js?v=20261220';
+          s.src = 'casa-builder.js?v=20261220b';
           s.onload = resolve;
           s.onerror = function () { builderLoading = null; reject(new Error('편집기 파일을 불러오지 못했습니다')); };
           document.head.appendChild(s);
