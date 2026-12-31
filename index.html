@@ -6559,6 +6559,7 @@
             return compressImageFile(file, 1600, 0.82).then(function (dataUrl) { return uploadImageDataUrl(dataUrl, 'blog'); });
           },
           publish: function (post) {
+            post = JSON.parse(JSON.stringify(post)); /* iframe이 만든 객체는 Firestore가 거절한다(custom Object). 이 창에서 다시 만든다 */
             const before = SITE_DATA.posts;
             const old = publishedPost(post.id);
             /* 대표 사진이 없으면 예전처럼 기본 그림을 쓴다 */
@@ -6633,6 +6634,7 @@
           draft: readConfessionDraft,
           saveDraft: writeConfessionDraft,
           publish: function (cf) {
+            cf = JSON.parse(JSON.stringify(cf)); /* iframe이 만든 객체는 Firestore가 거절한다(custom Object). 이 창에서 다시 만든다 */
             const before = SITE_DATA.confessionFull;
             SITE_DATA.confessionFull = cf;
             return saveSiteData().then(function (ok) {
