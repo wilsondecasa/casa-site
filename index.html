@@ -1123,6 +1123,176 @@
     }
 
     /* ==========================================================================
+       8-2. 블로그 글 페이지 (#blog-글id) — 2026-12-31: 팝업(모달) 대신 한 페이지로 읽는 구성
+       ========================================================================== */
+    .post-band {
+      background: var(--green-deep);
+      padding: 18px 0 230px;
+    }
+    .post-crumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      font-family: "Noto Sans KR", sans-serif;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .post-crumbs a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+    .post-crumbs a:hover { color: var(--green-tint); }
+    .post-shell { margin-top: -200px; padding-bottom: 84px; }
+    .post-hero {
+      position: relative;
+      background: var(--bg-alt);
+      border-radius: var(--radius-l) var(--radius-l) 0 0;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      max-height: 620px;
+      width: 100%;
+    }
+    .post-hero svg, .post-hero .slide-media-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .post-sheet {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      padding: 44px 0 0;
+    }
+    .post-head { grid-column: 1; }
+    .post-head h1 {
+      font-size: clamp(30px, 4.6vw, 50px);
+      line-height: 1.26;
+      margin: 14px 0 14px;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .post-lede {
+      font-family: "Noto Sans KR", sans-serif;
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--heading);
+    }
+    .post-byline {
+      font-family: "Noto Sans KR", sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      margin-top: 20px;
+    }
+    .post-byline strong { color: var(--green-deep); font-weight: 700; }
+    .post-share { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .post-share button {
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--heading);
+      font-family: "Noto Sans KR", sans-serif;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .post-share button:hover { border-color: var(--green); color: var(--green-deep); }
+    .post-main {
+      grid-column: 1;
+      border-top: 1px solid var(--border);
+      margin-top: 32px;
+      padding-top: 36px;
+    }
+    .post-main > p {
+      font-size: 17px;
+      line-height: 1.95;
+      color: var(--heading);
+      margin-bottom: 24px;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .post-main > h2 {
+      font-size: clamp(23px, 3vw, 30px);
+      line-height: 1.4;
+      margin: 52px 0 18px;
+      word-break: keep-all;
+    }
+    .post-main > p a, .post-main > blockquote a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+    .post-main > hr { clear: both; border: 0; border-top: 1px solid #bbb; width: 120px; margin: 24px auto 48px; }
+    .post-main > blockquote {
+      font-size: 17px;
+      line-height: 1.9;
+      margin: 0 0 24px;
+      padding: 18px 24px;
+      background: #f5f5f3;
+      color: var(--heading);
+      border-radius: var(--radius-m);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .post-main > blockquote.is-pull {
+      padding: 0;
+      background: none;
+      margin: 44px 0;
+      font-family: "Noto Serif KR", serif;
+      font-weight: 600;
+      font-size: clamp(22px, 3vw, 29px);
+      line-height: 1.55;
+      color: var(--red);
+      word-break: keep-all;
+    }
+    .post-photos { display: flex; gap: 12px; margin: 36px 0 40px; }
+    .post-photos figure { margin: 0; flex: 1 1 0; min-width: 0; }
+    .post-photos img, .post-photos svg { width: 100%; height: auto; display: block; border-radius: var(--radius-m); }
+    .post-photos figcaption {
+      font-family: "Noto Sans KR", sans-serif;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+      margin-top: 8px;
+    }
+    /* 넓은 화면: '글 옆으로' 사진과 강조 문장을 오른쪽에 두고 글이 옆으로 흐르게 */
+    @media (min-width: 1001px) {
+      .post-main { display: flow-root; }
+      .post-main > p { font-size: 18px; }
+      .post-photos, .post-main > h2, .post-main .modal-prayer-box { clear: both; }
+      .post-photos.is-side, .post-main > blockquote.is-pull {
+        float: right;
+        clear: right;
+        width: 38%;
+        margin: 8px 0 28px 44px;
+      }
+    }
+    .post-main .modal-prayer-box { margin: 40px 0 0; }
+    .post-author {
+      grid-column: 1;
+      margin-top: 48px;
+      padding: 26px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-family: "Noto Sans KR", sans-serif;
+      font-size: 14.5px;
+      line-height: 1.75;
+    }
+    .post-author, .post-reply { word-break: keep-all; overflow-wrap: break-word; }
+    .post-author strong { display: block; font-size: 16px; color: var(--heading); }
+    .post-reply {
+      grid-column: 1;
+      margin-top: 36px;
+      padding: 30px 32px;
+      background: var(--green-tint);
+      border-radius: var(--radius-l);
+    }
+    .post-reply h2 { font-size: 21px; margin-bottom: 6px; }
+    .post-reply p { color: var(--heading); font-size: 15px; margin-bottom: 18px; }
+    .post-pager {
+      grid-column: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 36px;
+      font-family: "Noto Sans KR", sans-serif;
+    }
+    .post-pager a { font-size: 13px; padding: 12px 0; }
+    .post-pager a b { display: block; font-family: "Noto Serif KR", serif; font-size: 16px; color: var(--heading); line-height: 1.5; }
+    .post-pager a:hover b { color: var(--green-deep); }
+    .post-pager .next { grid-column: 2; text-align: right; }
+    .post-related { background: var(--bg-alt); padding: 60px 0 72px; }
+    .post-related h2 { font-size: 24px; margin-bottom: 26px; }
+
+    /* ==========================================================================
        9. 소개 & 신앙고백 & 로드맵
        ========================================================================== */
     .mission-box {
@@ -1973,6 +2143,16 @@
       font-size: 12.5px;
       color: var(--text-soft);
     }
+    .footer-admin {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 10px 14px;
+      font-family: "Noto Sans KR", sans-serif;
+      font-size: 13px;
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
 
     /* ==========================================================================
        13. 모달 (블로그 상세 읽기 창 & 약관 안내 창) 및 토스트 알림
@@ -2202,6 +2382,13 @@
       .modal-nav-footer {
         padding: 14px 20px;
       }
+      .post-band { padding-bottom: 130px; }
+      .post-shell { margin-top: -112px; padding-bottom: 60px; }
+      .post-hero { aspect-ratio: 4 / 3; }
+      .post-sheet { padding-top: 28px; }
+      .post-lede { font-size: 16.5px; }
+      .post-photos { gap: 8px; margin: 28px 0 32px; }
+      .post-reply { padding: 24px 20px; }
     }
 
     /* ==========================================================================
@@ -2909,6 +3096,11 @@
     </div>
 
     <!-- ==========================================================================
+         PAGE 4-2: 블로그 글 페이지 (#blog-글id) — 내용은 renderPostPage()가 채움
+         ========================================================================== -->
+    <div class="page" id="page-post"></div>
+
+    <!-- ==========================================================================
          PAGE 5: 후원하기 (#page-donate)
          ========================================================================== -->
     <div class="page" id="page-donate">
@@ -3183,28 +3375,9 @@
 
       <!-- 공식 영문 단체명은 번역하지 않고 모든 언어에서 영어 그대로 표기 -->
       <div class="footer-copy">© 2026 CASA · Christ Affection Steward Alliance</div>
+      <a class="footer-admin" href="#admin" rel="nofollow"><span lang-ko>관리자 페이지</span><span lang-en>Admin</span><span lang-es>Administración</span></a>
     </div>
   </footer>
-
-  <!-- ================= 블로그 게시물 상세 읽기 모달 ================= -->
-  <div class="modal-backdrop" id="post-modal" role="dialog" aria-modal="true" aria-labelledby="modal-post-title">
-    <div class="modal-panel" id="post-modal-panel">
-      <div class="modal-close-bar">
-        <div style="display:flex;align-items:center;gap:10px;" id="modal-post-meta"></div>
-        <button type="button" class="modal-close-btn" id="close-post-modal" aria-label="Close">✕</button>
-      </div>
-      <div class="modal-media" id="modal-media-area"></div>
-      <div class="modal-article">
-        <h2 id="modal-post-title"></h2>
-        <div class="modal-article-body" id="modal-post-body"></div>
-        <div id="modal-post-prayer"></div>
-      </div>
-      <div class="modal-nav-footer">
-        <button type="button" class="mini-btn" id="modal-prev-btn">←</button>
-        <button type="button" class="mini-btn" id="modal-next-btn">→</button>
-      </div>
-    </div>
-  </div>
 
   <!-- ================= 관리자 페이지 (#admin) ================= -->
   <div class="admin-shell" id="admin-root" style="display:none;">
@@ -4511,6 +4684,56 @@
       return parsed;
     }
 
+    /* 블로그 글의 본문 블록 (2026-12-31 새 글쓰기 화면, blog-editor.js가 저장하는 형식)
+         { t:'p'|'h2'|'quote'|'pull', x:{ko,en,es} }  글 (굵게·기울임·링크·줄바꿈만 있는 HTML)
+         { t:'photos', lay:'wide'|'side', ph:[{ s:사진주소, c:{ko,en,es} }] }  사진 1~2장
+         { t:'hr' }  구분선
+       예전 글(body + slides만 있음)은 여기서 블록으로 바꿔 보여 준다. 첫 사진은 대표 사진, 나머지는 본문 사이에
+       고르게 넣는다. 저장된 글 자체는 새 글쓰기 화면에서 다시 게시할 때 바뀐다. */
+    const BLOG_FIRST_LAYOUT = {
+      /* 사용자가 시안으로 확인한 2편의 배치: 문단 번호 → 그 뒤에 넣을 사진 줄 */
+      'post_1796736914723': {
+        rows: { 3: [[1, 5]], 5: [[2, 3]], 6: [[6]], 7: [[8, 9]], 8: [[4, 7]] },
+        pull: { 8: { ko: '한 번의 우연한 만남이 인생을 바꿀 수도 있다.', en: '', es: '' } }
+      }
+    };
+    function casaPostBlocks(post) {
+      if (Array.isArray(post.blocks)) return post.blocks;
+      const body = post.body || {}, slides = post.slides || [];
+      const total = Math.max((body.ko || []).length, (body.en || []).length, (body.es || []).length);
+      const preset = BLOG_FIRST_LAYOUT[post.id];
+      let rows = {};
+      if (preset && slides.length === 10) rows = preset.rows;
+      else if (slides.length > 1) {
+        const rest = slides.map(function (_, i) { return i; }).slice(1);
+        const spots = Math.max(1, Math.min(rest.length, Math.floor((total - 1) / 2)));
+        for (let k = 0; k < spots; k++) {
+          const take = Math.ceil(rest.length / (spots - k));
+          const after = Math.max(1, Math.round((k + 1) * total / (spots + 1)));
+          rows[after] = rows[after] || [];
+          const part = rest.splice(0, take);
+          while (part.length) rows[after].push(part.splice(0, 2));
+        }
+      }
+      const out = [];
+      function photoRows(n) {
+        (rows[n] || []).forEach(function (row, r) {
+          const ph = row.map(function (i) { return slides[i]; }).filter(function (sl) { return sl && sl.photo; }).map(function (sl) {
+            const c = sl.caption || {};
+            return { s: sl.photo, c: { ko: c.ko || '', en: c.en || '', es: c.es || '' } };
+          });
+          if (ph.length) out.push({ id: 'o' + n + 'r' + r, t: 'photos', lay: 'wide', ph: ph });
+        });
+      }
+      for (let i = 0; i < total; i++) {
+        out.push({ id: 'o' + i, t: 'p', x: { ko: (body.ko || [])[i] || '', en: (body.en || [])[i] || '', es: (body.es || [])[i] || '' } });
+        photoRows(i + 1);
+        if (preset && preset.pull[i + 1]) out.push({ id: 'o' + i + 'q', t: 'pull', x: Object.assign({}, preset.pull[i + 1]) });
+      }
+      if (!total) photoRows(1);
+      return out;
+    }
+
     let SITE_DATA = null;
     let CASA_DATA_READY = false;
     let CASA_LAST_SYNCED_JSON = null;
@@ -4664,8 +4887,6 @@
       const PAGES = ['home', 'faith', 'about', 'blog', 'donate', 'contact'];
       let activeBlogCategory = 'all';
       let activeInquiryType = 'prayer';
-      let currentModalPostIndex = 0;
-      let currentSlideIndex = 0;
       let toastTimer = null;
 
       function getLang() {
@@ -5313,8 +5534,8 @@
                 '</span>' +
                 '<span class="blog-date">' + post.date + '</span>' +
               '</div>' +
-              '<h4>' + post.title[lang] + '</h4>' +
-              '<p>' + nl2br(post.summary[lang]) + '</p>' +
+              '<h4>' + plainHTML(post.title[lang]) + '</h4>' +
+              '<p>' + plainHTML(post.summary[lang]) + '</p>' +
               '<div class="blog-read-more">' + readText + '</div>' +
             '</div>' +
           '</article>'
@@ -5334,12 +5555,12 @@
 
         container.querySelectorAll('.blog-card').forEach(function (card) {
           card.addEventListener('click', function () {
-            openPostModalById(card.getAttribute('data-post-id'));
+            location.hash = '#blog-' + card.getAttribute('data-post-id');
           });
           card.addEventListener('keydown', function (e) {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
-              openPostModalById(card.getAttribute('data-post-id'));
+              location.hash = '#blog-' + card.getAttribute('data-post-id');
             }
           });
         });
@@ -5385,113 +5606,125 @@
         bindCardEvents(container);
       }
 
-      /* 5. 블로그 게시물 상세 읽기 모달 제어 */
-      function openPostModalById(postId) {
-        const idx = SITE_DATA.posts.findIndex(function (p) { return p.id === postId; });
-        if (idx === -1) return;
-        currentModalPostIndex = idx;
-        currentSlideIndex = 0;
-        renderPostModalContent();
-        document.getElementById('post-modal').classList.add('open');
-        document.body.style.overflow = 'hidden';
+      /* 5. 블로그 글 페이지 (2026-12-31: 팝업 대신 한 페이지로 읽기). 본문은 casaPostBlocks()의 블록을 그린다. */
+      const POST_AUTHOR_BIO = window.CASA_POST_AUTHOR_BIO = {
+        ko: '프로젝트 카사 대표. 커피 일을 하며 신학을 공부하고, 코스타리카 원주민 어린이 사역을 준비하고 있습니다.',
+        en: 'Founder of Project CASA. He works in coffee, studies theology, and is preparing to serve indigenous children in Costa Rica.',
+        es: 'Fundador del Proyecto CASA. Trabaja con el café, estudia teología y se prepara para servir a los niños indígenas de Costa Rica.'
+      };
+      /* 관리자가 쓴 글자를 그대로 보여 주기 (직접 쳐 둔 <br>와 줄바꿈만 살림) */
+      function plainHTML(s) {
+        return nl2br(String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+        }).replace(/&lt;br\s*\/?&gt;/gi, '<br>').replace(/&amp;(amp|lt|gt|quot|nbsp|#39);/g, '&$1;'));
       }
 
-      function closePostModal() {
-        document.getElementById('post-modal').classList.remove('open');
-        document.body.style.overflow = '';
+      function currentPost() {
+        const m = /^#blog-(.+)$/.exec(location.hash);
+        return m ? SITE_DATA.posts.find(function (p) { return p.id === m[1]; }) : null;
       }
 
-      function renderPostModalContent() {
-        const post = SITE_DATA.posts[currentModalPostIndex];
-        if (!post) return;
-        const lang = getLang();
+      function renderPostBody(post, lang) {
+        return casaPostBlocks(post).map(function (b) {
+          if (b.t === 'photos') {
+            return '<div class="post-photos' + (b.lay === 'side' && b.ph.length === 1 ? ' is-side' : '') + '">' + b.ph.map(function (p) {
+              const cap = p.c && p.c[lang] ? plainHTML(p.c[lang]) : '';
+              return '<figure><img src="' + plainHTML(p.s) + '" alt="' + cap.replace(/<br>/g, ' ') + '">' + (cap ? '<figcaption>' + cap + '</figcaption>' : '') + '</figure>';
+            }).join('') + '</div>';
+          }
+          if (b.t === 'hr') return '<hr>';
+          const text = b.x && b.x[lang];
+          if (!text || !text.replace(/<br>|\s/g, '')) return '';
+          if (b.t === 'h2') return '<h2>' + text + '</h2>';
+          if (b.t === 'pull') return '<blockquote class="is-pull">' + text + '</blockquote>';
+          if (b.t === 'quote') return '<blockquote>' + text + '</blockquote>';
+          return '<p>' + text + '</p>';
+        }).join('');
+      }
 
-        const metaEl = document.getElementById('modal-post-meta');
-        metaEl.innerHTML =
-          '<span class="topic-tag cat-' + post.category + '">' + getCategoryLabel(post.category, lang) + '</span>' +
-          '<span class="blog-date">' + post.date + '</span>';
-
-        /* 상단 비주얼 및 다중 사진 슬라이드 처리 */
-        const mediaEl = document.getElementById('modal-media-area');
-        const slide = post.slides[currentSlideIndex] || post.slides[0];
-        let thumbsHTML = '';
-        if (post.slides.length > 1) {
-          const photoWord = { ko: '사진', en: 'Photo', es: 'Foto' }[lang];
-          thumbsHTML =
-            '<div class="modal-thumbs">' +
-              post.slides.map(function (_, sIdx) {
-                const activeCls = sIdx === currentSlideIndex ? ' active' : '';
-                return '<button type="button" class="modal-thumb-btn' + activeCls + '" data-slide-idx="' + sIdx + '">📷 ' + photoWord + ' ' + (sIdx + 1) + '</button>';
-              }).join('') +
-            '</div>';
-        }
-
-        mediaEl.innerHTML =
-          '<div class="modal-slide-stage">' + renderSlideMedia(slide) + '</div>' +
-          '<div class="modal-slide-caption">' +
-            '<span>' + slide.caption[lang] + '</span>' +
-            (post.slides.length > 1 ? '<span>' + (currentSlideIndex + 1) + ' / ' + post.slides.length + '</span>' : '') +
-          '</div>' +
-          thumbsHTML;
-
-        mediaEl.querySelectorAll('[data-slide-idx]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            currentSlideIndex = parseInt(btn.getAttribute('data-slide-idx'), 10) || 0;
-            renderPostModalContent();
+      /* 나란히 놓인 사진은 비율만큼 폭을 나눠 높이를 맞춤 */
+      function fitPostPhotos(root) {
+        root.querySelectorAll('.post-photos').forEach(function (row) {
+          const imgs = row.querySelectorAll('img');
+          imgs.forEach(function (img) {
+            function fit() {
+              if (!img.naturalWidth) return;
+              img.closest('figure').style.flexGrow = img.naturalWidth / img.naturalHeight * 10; /* 1보다 작으면 폭이 덜 채워짐 */
+            }
+            if (img.complete) fit(); else img.addEventListener('load', fit);
           });
         });
-
-        document.getElementById('modal-post-title').textContent = post.title[lang];
-        document.getElementById('modal-post-body').innerHTML = (post.body[lang] || []).map(function (para) {
-          return '<p>' + para + '</p>';
-        }).join('');
-
-        const prayerEl = document.getElementById('modal-post-prayer');
-        if (post.prayer && post.prayer[lang]) {
-          const pHeading = { ko: '함께 나누는 기도 제목', en: 'Prayer Request', es: 'Motivo de oración' }[lang];
-          prayerEl.innerHTML =
-            '<div class="modal-prayer-box">' +
-              '<h4>🙏 ' + pHeading + '</h4>' +
-              '<p>' + nl2br(post.prayer[lang]) + '</p>' +
-            '</div>';
-        } else {
-          prayerEl.innerHTML = '';
-        }
-
-        /* 이전 / 다음 글 버튼 */
-        const prevBtn = document.getElementById('modal-prev-btn');
-        const nextBtn = document.getElementById('modal-next-btn');
-        const prevLabel = { ko: '← 이전 이야기', en: '← Newer Post', es: '← Anterior' }[lang];
-        const nextLabel = { ko: '다음 이야기 →', en: 'Older Post →', es: 'Siguiente →' }[lang];
-
-        prevBtn.textContent = prevLabel;
-        nextBtn.textContent = nextLabel;
-        prevBtn.disabled = currentModalPostIndex === 0;
-        nextBtn.disabled = currentModalPostIndex === SITE_DATA.posts.length - 1;
-        prevBtn.style.opacity = prevBtn.disabled ? '0.4' : '1';
-        nextBtn.style.opacity = nextBtn.disabled ? '0.4' : '1';
       }
 
-      document.getElementById('close-post-modal').addEventListener('click', closePostModal);
-      document.getElementById('post-modal').addEventListener('click', function (e) {
-        if (e.target.id === 'post-modal') closePostModal();
-      });
-      document.getElementById('modal-prev-btn').addEventListener('click', function () {
-        if (currentModalPostIndex > 0) {
-          currentModalPostIndex--;
-          currentSlideIndex = 0;
-          renderPostModalContent();
-          document.getElementById('post-modal-panel').scrollTop = 0;
-        }
-      });
-      document.getElementById('modal-next-btn').addEventListener('click', function () {
-        if (currentModalPostIndex < SITE_DATA.posts.length - 1) {
-          currentModalPostIndex++;
-          currentSlideIndex = 0;
-          renderPostModalContent();
-          document.getElementById('post-modal-panel').scrollTop = 0;
-        }
-      });
+      function renderPostPage() {
+        const root = document.getElementById('page-post');
+        const post = currentPost();
+        if (!root || !post) return;
+        const lang = getLang();
+        const T = {
+          ko: { blog: '블로그', copy: '링크 복사', copied: '링크를 복사했습니다', share: '공유하기', prayer: '함께 나누는 기도 제목', replyH: '이 글에 답장 보내기', replyP: '읽고 떠오른 생각이나 함께 기도하고 싶은 마음을 들려주세요.', replyB: '글 남기기', older: '← 이전 이야기', newer: '다음 이야기 →', more: '다른 이야기' },
+          en: { blog: 'Blog', copy: 'Copy link', copied: 'Link copied', share: 'Share', prayer: 'Prayer Request', replyH: 'Send a response', replyP: 'Tell us what stayed with you, or how you would like to pray with us.', replyB: 'Write to us', older: '← Previous story', newer: 'Next story →', more: 'More stories' },
+          es: { blog: 'Blog', copy: 'Copiar enlace', copied: 'Enlace copiado', share: 'Compartir', prayer: 'Motivo de oración', replyH: 'Responder a esta historia', replyP: 'Cuéntenos qué le dejó esta historia o cómo quiere orar con nosotros.', replyB: 'Escribirnos', older: '← Historia anterior', newer: 'Siguiente historia →', more: 'Otras historias' }
+        }[lang];
+        const rep = SITE_DATA.orgInfo && SITE_DATA.orgInfo.representative;
+        const author = rep ? (rep[lang] || rep.ko || '') : '';
+        const summary = post.summary && post.summary[lang];
+        const prayer = post.prayer && post.prayer[lang];
+        const cat = getCategoryLabel(post.category, lang);
+
+        /* posts 배열은 최신 글이 앞 — 이전 이야기 = 뒤쪽, 다음 이야기 = 앞쪽 */
+        const idx = SITE_DATA.posts.indexOf(post);
+        const older = SITE_DATA.posts[idx + 1];
+        const newer = SITE_DATA.posts[idx - 1];
+        const related = SITE_DATA.posts.filter(function (p) { return p !== post; }).sort(function (a, b) {
+          return (b.category === post.category ? 1 : 0) - (a.category === post.category ? 1 : 0);
+        }).slice(0, 3);
+
+        root.innerHTML =
+          '<div class="post-band"><div class="wrap"><nav class="post-crumbs" aria-label="breadcrumb">' +
+            '<a href="#blog">' + T.blog + '</a><span>/</span>' +
+            '<a href="#blog" data-topic-jump="' + post.category + '">' + cat + '</a><span>/</span>' +
+            '<span>' + plainHTML(post.title[lang]) + '</span>' +
+          '</nav></div></div>' +
+          '<div class="wrap post-shell">' +
+            (post.slides && post.slides[0] ? '<div class="post-hero">' + renderSlideMedia(post.slides[0]) + '</div>' : '') +
+            '<article class="post-sheet">' +
+              '<header class="post-head">' +
+                '<a href="#blog" class="topic-tag cat-' + post.category + '" data-topic-jump="' + post.category + '">' + cat + '</a>' +
+                '<h1>' + plainHTML(post.title[lang]) + '</h1>' +
+                (summary ? '<p class="post-lede">' + plainHTML(summary) + '</p>' : '') +
+                '<div class="post-byline">' + (author ? '<strong>' + author + '</strong> | ' : '') + post.date + '</div>' +
+                '<div class="post-share">' +
+                  '<button type="button" id="post-copy-link">' + T.copy + '</button>' +
+                  (navigator.share ? '<button type="button" id="post-share-btn">' + T.share + '</button>' : '') +
+                '</div>' +
+              '</header>' +
+              '<div class="post-main">' + renderPostBody(post, lang) +
+                (prayer ? '<div class="modal-prayer-box"><h4>' + T.prayer + '</h4><p>' + plainHTML(prayer) + '</p></div>' : '') +
+              '</div>' +
+              (author ? '<div class="post-author"><strong>' + author + '</strong>' + POST_AUTHOR_BIO[lang] + '</div>' : '') +
+              '<div class="post-reply"><h2>' + T.replyH + '</h2><p>' + T.replyP + '</p><a class="btn btn-primary" href="#contact">' + T.replyB + '</a></div>' +
+              '<nav class="post-pager">' +
+                (older ? '<a class="prev" href="#blog-' + older.id + '">' + T.older + '<b>' + plainHTML(older.title[lang]) + '</b></a>' : '') +
+                (newer ? '<a class="next" href="#blog-' + newer.id + '">' + T.newer + '<b>' + plainHTML(newer.title[lang]) + '</b></a>' : '') +
+              '</nav>' +
+            '</article>' +
+          '</div>' +
+          (related.length ? '<section class="post-related"><div class="wrap"><h2>' + T.more + '</h2><div class="blog-grid">' +
+            related.map(function (p) { return createBlogCardHTML(p, lang); }).join('') + '</div></div></section>' : '');
+
+        fitPostPhotos(root);
+        bindCardEvents(root);
+
+        const url = location.href;
+        document.getElementById('post-copy-link').addEventListener('click', function () {
+          if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { showToast(T.copied); }, function () {});
+        });
+        const shareBtn = document.getElementById('post-share-btn');
+        if (shareBtn) shareBtn.addEventListener('click', function () {
+          navigator.share({ title: post.title[lang], url: url }).catch(function () {});
+        });
+      }
 
       /* 6. 문의하기 양식 다국어 플레이스홀더 업데이트 & 전송 처리 */
       /* 버그 리포트 반영 2026-11-25: 관리자 "사이트 설정"에서 문의 수신 이메일을 바꿔도
@@ -5781,7 +6014,6 @@
 
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
-          closePostModal();
           document.getElementById('legal-modal').classList.remove('open');
         }
       });
@@ -5820,9 +6052,7 @@
         renderContactEmail();
         updateContactPlaceholders();
 
-        if (document.getElementById('post-modal').classList.contains('open')) {
-          renderPostModalContent();
-        }
+        renderPostPage();
       }
 
       document.querySelectorAll('#lang-switch [data-lang-btn]').forEach(function (btn) {
@@ -5848,13 +6078,14 @@
       });
 
       function showPage(name) {
-        if (!PAGES.includes(name)) name = 'home';
-        PAGES.forEach(function (p) {
+        if (name === 'post') renderPostPage();
+        else if (!PAGES.includes(name)) name = 'home';
+        PAGES.concat('post').forEach(function (p) {
           const el = document.getElementById('page-' + p);
           if (el) el.classList.toggle('active', p === name);
         });
         document.querySelectorAll('#nav-wrap a').forEach(function (a) {
-          a.classList.toggle('is-active', a.getAttribute('data-page') === name);
+          a.classList.toggle('is-active', a.getAttribute('data-page') === (name === 'post' ? 'blog' : name));
         });
 
         if (pendingScrollId && name === 'about') {
@@ -5865,12 +6096,13 @@
             if (target) target.scrollIntoView({ behavior: 'smooth' });
           }, 80);
         } else {
-          window.scrollTo({ top: 0, behavior: 'auto' });
+          window.scrollTo({ top: 0, behavior: 'instant' });
         }
       }
 
       function currentPage() {
         const h = (location.hash || '#home').replace('#', '');
+        if (h.indexOf('blog-') === 0) return currentPost() ? 'post' : 'blog';
         return PAGES.includes(h) ? h : 'home';
       }
 
@@ -6141,9 +6373,6 @@
       }
 
       /* ==================== 1. 블로그 관리 ==================== */
-      let editingPostIndex = null;
-      let editingPostDraft = null;
-
       function renderPostsPanel(el) {
         el.innerHTML =
           '<div class="admin-card">' +
@@ -6161,8 +6390,7 @@
             '<h3>게시물 목록</h3>' +
             '<button type="button" class="admin-save-btn" id="admin-new-post-btn" style="margin-bottom:16px;">+ 새 글 작성</button>' +
             '<div class="admin-post-list" id="admin-post-list"></div>' +
-          '</div>' +
-          '<div class="admin-card" id="admin-post-editor-card" style="display:none;"></div>';
+          '</div>';
 
         renderCategoryChips();
         renderPostList();
@@ -6182,7 +6410,7 @@
         });
 
         document.getElementById('admin-new-post-btn').addEventListener('click', function () {
-          openPostEditor(null);
+          openBlogEditor(null);
         });
       }
 
@@ -6210,32 +6438,47 @@
       function renderPostList() {
         const el = document.getElementById('admin-post-list');
         if (!el) return;
-        if (!SITE_DATA.posts.length) {
+        /* 임시저장 글은 이 브라우저에만 있다 (게시하기 전 글이 공개 데이터에 섞이지 않게) */
+        const drafts = readBlogDrafts();
+        const fresh = Object.keys(drafts).filter(function (id) {
+          return !SITE_DATA.posts.some(function (p) { return p.id === id; });
+        }).map(function (id) { return { id: id, title: drafts[id].doc.title, category: drafts[id].doc.cat, date: drafts[id].doc.date, isNew: true }; });
+        const list = fresh.concat(SITE_DATA.posts);
+        if (!list.length) {
           el.innerHTML = '<p style="font-size:13px;color:var(--text-soft);">아직 작성된 글이 없습니다.</p>';
           return;
         }
-        el.innerHTML = SITE_DATA.posts.map(function (p, idx) {
+        el.innerHTML = list.map(function (p) {
+          const state = p.isNew ? '임시저장 · 아직 게시 전' : (drafts[p.id] ? '게시됨 · 고치던 내용 있음' : '게시됨');
           return (
             '<div class="admin-post-row">' +
               '<div class="meta">' +
                 '<div class="t">' + (p.pinned ? '<span class="admin-pin-badge">고정</span> ' : '') + escapeHtml(p.title.ko || '(제목 없음)') + '</div>' +
-                '<div class="s">' + escapeHtml(getCategoryLabelSafe(p.category)) + ' · ' + escapeHtml(p.date || '') + '</div>' +
+                '<div class="s">' + escapeHtml(getCategoryLabelSafe(p.category)) + ' · ' + escapeHtml(p.date || '') + ' · ' + state + '</div>' +
               '</div>' +
-              '<button type="button" class="admin-ghost-btn" data-edit-post="' + idx + '">편집</button>' +
-              '<button type="button" class="admin-danger-btn" data-del-post="' + idx + '">삭제</button>' +
+              '<button type="button" class="admin-ghost-btn" data-edit-post="' + escapeAttr(p.id) + '">편집</button>' +
+              (drafts[p.id] ? '<button type="button" class="admin-ghost-btn" data-drop-draft="' + escapeAttr(p.id) + '">' + (p.isNew ? '임시저장 지우기' : '고친 내용 버리기') + '</button>' : '') +
+              (p.isNew ? '' : '<button type="button" class="admin-danger-btn" data-del-post="' + escapeAttr(p.id) + '">삭제</button>') +
             '</div>'
           );
         }).join('');
         el.querySelectorAll('[data-edit-post]').forEach(function (btn) {
+          btn.addEventListener('click', function () { openBlogEditor(btn.getAttribute('data-edit-post')); });
+        });
+        el.querySelectorAll('[data-drop-draft]').forEach(function (btn) {
           btn.addEventListener('click', function () {
-            openPostEditor(parseInt(btn.getAttribute('data-edit-post'), 10));
+            if (!confirm('게시하지 않은 내용을 지우시겠습니까? 되돌릴 수 없습니다.')) return;
+            writeBlogDraft(btn.getAttribute('data-drop-draft'), null);
+            renderPostList();
           });
         });
         el.querySelectorAll('[data-del-post]').forEach(function (btn) {
           btn.addEventListener('click', function () {
-            const idx = parseInt(btn.getAttribute('data-del-post'), 10);
-            if (!confirm('이 글을 삭제하시겠습니까? 되돌릴 수 없습니다.')) return;
+            const id = btn.getAttribute('data-del-post');
+            const idx = SITE_DATA.posts.findIndex(function (p) { return p.id === id; });
+            if (idx === -1 || !confirm('이 글을 삭제하시겠습니까? 되돌릴 수 없습니다.')) return;
             SITE_DATA.posts.splice(idx, 1);
+            writeBlogDraft(id, null);
             persist();
             renderPostList();
           });
@@ -6247,144 +6490,69 @@
         return found ? found.label.ko : catId;
       }
 
-      function openPostEditor(idx) {
-        editingPostIndex = idx;
-        if (idx === null) {
-          const firstCat = SITE_DATA.blogCategories.find(function (c) { return c.id !== 'all'; });
-          editingPostDraft = {
-            id: 'post_' + Date.now(),
-            category: firstCat ? firstCat.id : '',
-            pinned: false,
-            date: '',
-            slides: [],
-            title: { ko: '', en: '', es: '' },
-            summary: { ko: '', en: '', es: '' },
-            body: { ko: [], en: [], es: [] },
-            prayer: { ko: '', en: '', es: '' }
-          };
-        } else {
-          editingPostDraft = JSON.parse(JSON.stringify(SITE_DATA.posts[idx]));
-          if (!editingPostDraft.prayer) editingPostDraft.prayer = { ko: '', en: '', es: '' };
-        }
-        renderPostEditor();
-        const card = document.getElementById('admin-post-editor-card');
-        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      /* 2026-12-31: 글쓰기 화면은 blog-editor.html(iframe)이다. 사이트 CSS와 섞이지 않게 따로 띄우고,
+         데이터·사진 업로드·저장은 아래 CasaBlogHost를 통해서만 주고받는다. */
+      const BLOG_DRAFTS = 'casa-blog-drafts';
+      function readBlogDrafts() {
+        try { return JSON.parse(localStorage.getItem(BLOG_DRAFTS)) || {}; } catch (e) { return {}; }
       }
-
-      function renderPostEditor() {
-        const card = document.getElementById('admin-post-editor-card');
-        if (!card) return;
-        const d = editingPostDraft;
-        const catOptions = SITE_DATA.blogCategories.filter(function (c) { return c.id !== 'all'; }).map(function (c) {
-          return '<option value="' + c.id + '"' + (d.category === c.id ? ' selected' : '') + '>' + escapeHtml(c.label.ko) + '</option>';
-        }).join('');
-
-        function bodyToText(arr) { return (arr || []).join('\n\n'); }
-
-        card.style.display = 'block';
-        card.innerHTML =
-          '<h3>' + (editingPostIndex === null ? '새 글 작성' : '글 편집') + '</h3>' +
-          '<div class="admin-row">' +
-            '<div class="admin-field"><label>말머리</label><select id="pe-category">' + catOptions + '</select></div>' +
-            '<div class="admin-field"><label>날짜 <span class="admin-hint">예: 2026. 11. 25</span></label><input type="text" id="pe-date" value="' + escapeAttr(d.date) + '"></div>' +
-          '</div>' +
-          '<div class="admin-checkbox-row"><input type="checkbox" id="pe-pinned"' + (d.pinned ? ' checked' : '') + '> <label for="pe-pinned" style="margin:0;">대표 글로 상단 고정 (한 번에 하나만 가능)</label></div>' +
-          langTabsHTML('pe') +
-          ['ko', 'en', 'es'].map(function (lg) {
-            return langPane('pe', lg,
-              '<div class="admin-field"><label>제목</label><input type="text" id="pe-title-' + lg + '" value="' + escapeAttr(d.title[lg]) + '"></div>' +
-              '<div class="admin-field"><label>요약 (카드에 표시)</label><textarea id="pe-summary-' + lg + '">' + escapeHtml(d.summary[lg]) + '</textarea></div>' +
-              '<div class="admin-field"><label>본문 <span class="admin-hint">문단 사이는 빈 줄로 구분하세요</span></label><textarea id="pe-body-' + lg + '" style="min-height:140px;">' + escapeHtml(bodyToText(d.body[lg])) + '</textarea></div>' +
-              '<div class="admin-field"><label>기도 제목 <span class="admin-hint">선택 사항</span></label><textarea id="pe-prayer-' + lg + '">' + escapeHtml(d.prayer[lg] || '') + '</textarea></div>'
-            );
-          }).join('') +
-          '<div class="admin-field"><label>사진 (여러 장 첨부 가능 — 올리면 자동으로 웹에 적합한 크기로 압축 후 업로드됩니다)</label>' +
-            '<input type="file" accept="image/*" id="pe-photo-input">' +
-            ' <span class="admin-hint" id="pe-photo-uploading" style="display:none;">업로드 중…</span>' +
-            '<div class="admin-photo-grid" id="pe-photo-grid"></div>' +
-          '</div>' +
-          '<div style="margin-top:18px;display:flex;gap:10px;align-items:center;">' +
-            '<button type="button" class="admin-save-btn" id="pe-save-btn">저장</button>' +
-            '<button type="button" class="admin-ghost-btn" id="pe-cancel-btn">취소</button>' +
-            '<span class="admin-save-toast" id="pe-save-toast">저장되었습니다</span>' +
-          '</div>';
-
-        renderSlidesEditorGrid();
-
-        document.getElementById('pe-photo-input').addEventListener('change', function (e) {
-          const file = e.target.files[0];
-          if (!file) return;
-          const input = e.target;
-          const uploadingEl = document.getElementById('pe-photo-uploading');
-          input.disabled = true;
-          if (uploadingEl) uploadingEl.style.display = '';
-          compressImageFile(file, 1200, 0.82).then(function (dataUrl) {
-            return uploadImageDataUrl(dataUrl, 'blog');
-          }).then(function (url) {
-            editingPostDraft.slides.push({
-              photo: url,
-              iconType: 'default', bg1: '#0A764E', bg2: '#0B4121', accent: '#E4EEE8',
-              caption: { ko: '', en: '', es: '' }
+      function writeBlogDraft(id, draft) {
+        const all = readBlogDrafts();
+        if (draft) all[id] = draft; else delete all[id];
+        try { localStorage.setItem(BLOG_DRAFTS, JSON.stringify(all)); return true; } catch (e) { return false; }
+      }
+      function publishedPost(id) {
+        return SITE_DATA.posts.find(function (p) { return p.id === id; }) || null;
+      }
+      function closeBlogEditor() {
+        const fr = document.getElementById('blog-editor-frame');
+        if (fr) fr.remove();
+        window.CasaBlogHost = null;
+        if (activeTab === 'posts') renderPanels();
+      }
+      function openBlogEditor(id) {
+        if (document.getElementById('blog-editor-frame')) return;
+        const rep = SITE_DATA.orgInfo && SITE_DATA.orgInfo.representative || {};
+        window.CasaBlogHost = {
+          id: id,
+          author: { ko: rep.ko || '', en: rep.en || rep.ko || '', es: rep.es || rep.ko || '' },
+          bio: window.CASA_POST_AUTHOR_BIO,
+          cats: SITE_DATA.blogCategories.filter(function (c) { return c.id !== 'all'; }),
+          post: function (pid) { const p = publishedPost(pid); return p ? JSON.parse(JSON.stringify(p)) : null; },
+          blocks: casaPostBlocks,
+          draft: function (pid) { return readBlogDrafts()[pid] || null; },
+          saveDraft: writeBlogDraft,
+          upload: function (file) {
+            return compressImageFile(file, 1600, 0.82).then(function (dataUrl) { return uploadImageDataUrl(dataUrl, 'blog'); });
+          },
+          publish: function (post) {
+            const before = SITE_DATA.posts;
+            const old = publishedPost(post.id);
+            /* 대표 사진이 없으면 예전처럼 기본 그림을 쓴다 */
+            if (!post.slides.length) {
+              post.slides = [old && old.slides && old.slides[0] && !old.slides[0].photo ? old.slides[0]
+                : { iconType: 'default', bg1: '#0A764E', bg2: '#0B4121', accent: '#E4EEE8', caption: post.title }];
+            }
+            const next = before.map(function (p) {
+              if (p.id === post.id) return post;
+              return post.pinned && p.pinned ? Object.assign({}, p, { pinned: false }) : p;
             });
-            renderSlidesEditorGrid();
-          }).catch(function (e) {
-            alert('사진을 업로드하지 못했습니다.\n(' + ((e && (e.code || e.message)) || '알 수 없는 오류') + ')');
-          }).finally(function () {
-            input.disabled = false;
-            if (uploadingEl) uploadingEl.style.display = 'none';
-          });
-          e.target.value = '';
-        });
-
-        document.getElementById('pe-cancel-btn').addEventListener('click', function () {
-          editingPostDraft = null;
-          editingPostIndex = null;
-          card.style.display = 'none';
-          card.innerHTML = '';
-        });
-
-        document.getElementById('pe-save-btn').addEventListener('click', function () {
-          d.category = document.getElementById('pe-category').value;
-          d.date = document.getElementById('pe-date').value.trim();
-          d.pinned = document.getElementById('pe-pinned').checked;
-          ['ko', 'en', 'es'].forEach(function (lg) {
-            d.title[lg] = document.getElementById('pe-title-' + lg).value.trim();
-            d.summary[lg] = document.getElementById('pe-summary-' + lg).value.trim();
-            d.body[lg] = document.getElementById('pe-body-' + lg).value.split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean);
-            d.prayer[lg] = document.getElementById('pe-prayer-' + lg).value.trim();
-          });
-          if (!d.title.ko) { alert('한국어 제목을 입력해주세요.'); return; }
-          if (!d.slides.length) {
-            d.slides.push({ iconType: 'default', bg1: '#0A764E', bg2: '#0B4121', accent: '#E4EEE8', caption: { ko: d.title.ko, en: d.title.en, es: d.title.es } });
-          }
-          if (d.pinned) {
-            SITE_DATA.posts.forEach(function (p) { p.pinned = false; });
-          }
-          if (editingPostIndex === null) {
-            SITE_DATA.posts.unshift(d);
-          } else {
-            SITE_DATA.posts[editingPostIndex] = d;
-          }
-          persist();
-          renderPostList();
-          flashToast('pe-save-toast');
-        });
-      }
-
-      function renderSlidesEditorGrid() {
-        const grid = document.getElementById('pe-photo-grid');
-        if (!grid) return;
-        const d = editingPostDraft;
-        grid.innerHTML = d.slides.map(function (s, i) {
-          const thumbSrc = s.photo || ('data:image/svg+xml;utf8,' + encodeURIComponent(buildSlideSVG(s)));
-          return '<div class="admin-photo-thumb"><img src="' + thumbSrc + '"><span class="idx-badge">' + (i + 1) + '</span><button type="button" data-del-slide="' + i + '">✕</button></div>';
-        }).join('');
-        grid.querySelectorAll('[data-del-slide]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            d.slides.splice(parseInt(btn.getAttribute('data-del-slide'), 10), 1);
-            renderSlidesEditorGrid();
-          });
-        });
+            if (!old) next.unshift(post);
+            SITE_DATA.posts = next;
+            return saveSiteData().then(function (ok) {
+              if (!ok) SITE_DATA.posts = before;
+              refreshPublicSite();
+              return ok;
+            });
+          },
+          close: closeBlogEditor
+        };
+        const fr = document.createElement('iframe');
+        fr.id = 'blog-editor-frame';
+        fr.title = '블로그 글쓰기';
+        fr.src = 'blog-editor.html?v=20261231';
+        fr.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:6500;background:#fff;';
+        document.body.appendChild(fr);
       }
 
       /* ==================== 2. 홈 · 소개 문구 ==================== */
