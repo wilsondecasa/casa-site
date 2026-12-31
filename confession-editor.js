@@ -212,9 +212,11 @@ function paperPart() {
 function paperEnd() {
   const used = textRefs(), refs = allRefs();
   const chip = r => { const t = esc(BOOKS[r[0]][lang] + ' ' + r[1]); return used.some(u => covers(r, u)) ? '<span>' + t + '</span>' : '<button data-ref="' + r.join('|') + '" aria-label="' + t + ' 빼기">' + t + ' ✕</button>'; };
+  const extra = refs.filter(r => !used.some(u => covers(r, u))).length;
   const ot = refs.filter(r => BOOKS[r[0]].g < 10), nt = refs.filter(r => BOOKS[r[0]].g >= 10);
   return '<div class="paper w end"><h3>맺음말</h3>' + edit('div', 'line', 'amen', '맺음말', doc.amen) +
     '<h3>인용 성경 구절</h3><p>본문에 (요 8:32)처럼 쓴 구절은 저절로 여기에 들어가고, 개수도 저절로 맞춰집니다. ✕가 있는 구절은 지금 본문에는 없는 것입니다. 누르면 색인에서 빠집니다.</p>' +
+    (extra ? '<button class="kill" data-act="trim">본문에 없는 구절 ' + extra + '곳 모두 빼기</button>' : '') +
     '<h3>구약 ' + ot.length + '곳</h3><div class="chips">' + ot.map(chip).join('') + '</div><h3>신약 ' + nt.length + '곳</h3><div class="chips">' + nt.map(chip).join('') + '</div></div>';
 }
 function preview() {
@@ -363,6 +365,7 @@ function wire() {
     if (b.dataset.ref) { commit(true); doc.refs = doc.refs.filter(r => r.join('|') !== b.dataset.ref); rebuild(); return; }
     const act = b.dataset.act; if (!act) return;
     commit(true); const P = doc.parts;
+    if (act === 'trim') { const used = textRefs(); doc.refs = doc.refs.filter(r => used.some(u => covers(r, u))); rebuild(); toast('색인에서 뺐습니다. 되돌리기를 누르면 돌아옵니다', 5000); return; }
     if (act === 'newpart') {
       const p = { id: uid(), title: empty3(), num: 'each', items: [] }; P.push(p); cur = p.id; rebuild(); scrollTo(0, 0);
       document.querySelector('.w [data-f=pt]').focus({ preventScroll: true }); return;
