@@ -1,6 +1,7 @@
 /* CASA 신앙고백 편집 화면 (2026-12-31). 관리자 화면이 iframe으로 띄우고 parent.CasaConfessionHost로 연결한다.
  * 조항을 하나씩 고치고, "게시"할 때만 SITE_DATA.confessionFull이 바뀐다. 그 전 내용은 이 브라우저(localStorage)에만 남는다.
  * 저장 형식: 조항 { h:{ko,en,es}, done, old:{en,es}, blocks:[{ t:'q'|'p', x:{ko,en,es} }] }  (q = 성경 구절, p = 문단)
+ * 조항은 부(parts)에 담긴다: { title:{ko,en,es}, num:'each'|'cont'|'none', items:[조항] }. 부 제목은 비워도 된다.
  *   done = 다듬기를 마쳤다는 표시, old = 한국어를 고친 뒤 번역을 아직 확인하지 않음. 둘 다 이 화면에서만 쓴다. */
 {
 const host = parent !== window && parent.CasaConfessionHost;
@@ -119,6 +120,7 @@ let doc = null, cur = '', lang = 'ko', view = 'write', caret = null, hist = [], 
 const body = () => document.querySelector('.w .body');
 const items = () => doc.parts.flatMap(p => p.items);
 const item = () => items().find(i => i.id === cur);
+const part = () => doc.parts.find(p => p.id === cur);
 const partOf = it => doc.parts.find(p => p.items.includes(it));
 function persist() {
   if (dead) return;
@@ -148,8 +150,17 @@ const blank = html => !plain(html);
 /* 번역: 비어 있거나(missing) 한국어를 고친 뒤 확인하지 않은(old) 조항 */
 const missing = (it, l) => !blank(it.h.ko) && blank(it.h[l]) || it.blocks.some(b => !blank(b.x.ko) && blank(b.x[l]));
 const todo = (it, l) => l !== 'ko' && (missing(it, l) ? '번역 필요' : it.old[l] ? '확인 필요' : '');
-const field = f => f === 'h' ? item().h : f === 'amen' ? doc.amen : doc.parts[+f.slice(2)].title;
-const ENDS = ['pt0', 'pt1', 'amen'];
+const partTodo = (p, l) => l !== 'ko' && !blank(p.title.ko) && blank(p.title[l]) ? '번역 필요' : '';
+const field = f => f === 'h' ? item().h : f === 'amen' ? doc.amen : part().title;
+/* 부 안에서 조항에 붙는 번호. 번호 없는 부는 0 */
+function numbers() {
+  const out = new Map(); let n = 0;
+  doc.parts.forEach(p => { if (p.num !== 'cont') n = 0; p.items.forEach(it => out.set(it.id, p.num === 'none' ? 0 : ++n)); });
+  return out;
+}
+const cut = s => s.length > 22 ? s.slice(0, 22) + '…' : s;
+const label = it => it.h[lang] || it.h.ko || cut(plain((it.blocks.find(b => !blank(b.x.ko)) || { x: { ko: '' } }).x.ko)) || '제목 없음';
+const partLabel = p => p.title[lang] || p.title.ko || '제목 없는 부';
 
 /* ---------- 그리기 ---------- */
 function makeEl(b) {
@@ -158,41 +169,51 @@ function makeEl(b) {
 }
 const edit = (tag, cls, f, ph, o) => '<' + tag + ' class="' + cls + '" contenteditable="true" role="textbox" data-f="' + f + '" aria-label="' + esc(ph) + '" data-ph="' + esc(lang !== 'ko' && !blank(o.ko) ? o.ko : ph) + '">' + esc(o[lang]) + '</' + tag + '>';
 function toc() {
-  const all = items(), done = all.filter(i => i.done).length;
+  const all = items(), done = all.filter(i => i.done).length, no = numbers();
   $('toc').innerHTML = '<p id="prog">' + (lang === 'ko' ? '모두 ' + all.length + '개 조항 중 ' + done + '개 완성' : NAME[lang] + ' 손볼 조항 ' + all.filter(i => todo(i, lang)).length + '개') + '</p>' +
-    doc.parts.map((p, k) => '<h2>' + esc(p.title[lang] || p.title.ko) + '</h2>' + p.items.map((it, n) => {
+    doc.parts.map((p, k) => '<button class="part' + (p.id === cur ? ' on" aria-current="true' : '') + '" data-go="' + p.id + '"><span class="t">' + esc(partLabel(p)) + '</span><small' + (partTodo(p, lang) ? ' class="todo">번역 필요' : ' class="fix">부 고치기') + '</small></button>' + p.items.map(it => {
       const t = todo(it, lang);
-      return '<button data-go="' + it.id + '"' + (it.id === cur ? ' class="on" aria-current="true"' : '') + '><span class="n">' + (n + 1) + '</span><span class="t">' + esc(it.h[lang] || it.h.ko || '제목 없음') + '</span>' +
+      return '<button data-go="' + it.id + '"' + (it.id === cur ? ' class="on" aria-current="true"' : '') + '><span class="n">' + (no.get(it.id) || '') + '</span><span class="t">' + esc(label(it)) + '</span>' +
         (t ? '<small class="todo">' + t + '</small>' : lang === 'ko' && it.done ? '<small>✓ 완성</small>' : '') + '</button>';
     }).join('') + '<button class="add" data-add="' + k + '">+ 조항 더하기</button>').join('') +
-    '<h2>그 밖</h2><button data-go="end"' + (cur === 'end' ? ' class="on" aria-current="true"' : '') + '><span class="n"></span><span class="t">큰 제목, 맺음말, 성경 색인</span></button>';
-  const it = item();
-  $('tocbtn').textContent = (it ? (partOf(it).items.indexOf(it) + 1) + '. ' + (it.h[lang] || it.h.ko || '제목 없음') : '큰 제목, 맺음말, 성경 색인') + '  ▾ 조항 목록';
+    '<button class="addpart" data-act="newpart">+ 부 더하기</button>' +
+    '<button data-go="end"' + (cur === 'end' ? ' class="on" aria-current="true"' : '') + '><span class="t">맺음말, 성경 색인</span></button>';
+  const it = item(), pt = part();
+  $('tocbtn').textContent = (it ? (no.get(it.id) ? no.get(it.id) + '. ' : '') + label(it) : pt ? partLabel(pt) : '맺음말, 성경 색인') + '  ▾ 목록';
   document.querySelectorAll('#langs button').forEach(b => {
     const l = b.dataset.lang; b.classList.toggle('on', l === lang);
-    const n = all.filter(i => todo(i, l)).length, old = b.querySelector('small'); if (old) old.remove();
-    if (n) { const s = document.createElement('small'); s.textContent = n; s.title = '번역을 손볼 조항 ' + n + '개'; b.append(s); }
+    const n = all.filter(i => todo(i, l)).length + doc.parts.filter(p => partTodo(p, l)).length, old = b.querySelector('small'); if (old) old.remove();
+    if (n) { const s = document.createElement('small'); s.textContent = n; s.title = '번역을 손볼 곳 ' + n + '곳'; b.append(s); }
   });
 }
 function paperItem() {
-  const it = item(), p = partOf(it), n = p.items.indexOf(it), all = items(), k = all.indexOf(it), l = lang;
+  const it = item(), p = partOf(it), no = numbers().get(it.id), all = items(), k = all.indexOf(it), l = lang;
   const srcTxt = l === 'ko' ? '' : '<details class="src" open><summary>한국어 원문</summary><p><b>' + esc(it.h.ko) + '</b></p>' + it.blocks.filter(b => !blank(b.x.ko)).map(b => '<p>' + safe(b.x.ko) + '</p>').join('') + '</details>';
   const stale = l !== 'ko' && it.old[l] ? '<div class="stale"><span>한국어 글이 바뀌었습니다. ' + NAME[l] + '도 뜻이 맞는지 봐 주세요.</span><button data-act="okay">번역 확인했음</button></div>' : '';
-  return '<div class="paper w"><div class="bar"><span>' + esc(p.title.ko) + ', ' + (n + 1) + '번째 조항</span>' +
-    '<button data-act="up"' + (n ? '' : ' disabled') + '>↑ 위로</button><button data-act="down"' + (n < p.items.length - 1 ? '' : ' disabled') + '>↓ 아래로</button><button data-act="del" class="del">조항 지우기</button></div>' +
-    stale + srcTxt + edit('h1', '', 'h', '조항 제목을 쓰세요', it.h) +
+  return '<div class="paper w"><div class="bar"><span>' + esc(p.title.ko || '제목 없는 부') + (no ? ', ' + no + '번 조항' : ', 번호 없는 조항') + '</span>' +
+    '<button data-act="up"' + (k || doc.parts.indexOf(p) ? '' : ' disabled') + '>↑ 위로</button><button data-act="down"' + (all[k + 1] || doc.parts.indexOf(p) < doc.parts.length - 1 ? '' : ' disabled') + '>↓ 아래로</button><button data-act="del" class="del">조항 지우기</button></div>' +
+    stale + srcTxt + edit('h1', '', 'h', p.num === 'none' ? '조항 제목 (비워 두어도 됩니다)' : '조항 제목을 쓰세요', it.h) +
     '<div class="body" contenteditable="true" role="textbox" aria-multiline="true" aria-label="본문"></div>' +
     (l === 'ko' ? '<label class="done"><input type="checkbox" id="done"' + (it.done ? ' checked' : '') + '>이 조항은 다 다듬었습니다</label>' : '') +
     '<div class="move">' + (k ? '<button class="plain" data-go="' + all[k - 1].id + '">← 이전 조항</button>' : '<span></span>') +
     (all[k + 1] ? '<button class="plain" data-go="' + all[k + 1].id + '">다음 조항 →</button>' : '') + '</div></div>';
 }
+function paperPart() {
+  const p = part(), k = doc.parts.indexOf(p), near = doc.parts[k - 1] || doc.parts[k + 1];
+  const opt = (v, t) => '<label class="pick"><input type="radio" name="num" value="' + v + '"' + (p.num === v ? ' checked' : '') + '>' + t + '</label>';
+  return '<div class="paper w end"><div class="bar"><span>' + doc.parts.length + '개 부 가운데 ' + (k + 1) + '번째</span>' +
+    '<button data-act="pup"' + (k ? '' : ' disabled') + '>↑ 위로</button><button data-act="pdown"' + (k < doc.parts.length - 1 ? '' : ' disabled') + '>↓ 아래로</button></div>' +
+    '<h3>부 제목</h3>' + edit('div', 'line', 'pt', '제목 없음', p.title) +
+    '<p class="note">비워 두면 홈페이지에 제목 없이 조항만 이어집니다.</p>' +
+    '<h3>조항 번호</h3>' + opt('each', '1번부터 매기기') + (k ? opt('cont', '앞 부에 이어서 매기기') : '') + opt('none', '번호 없이 (사도신경처럼 한 편으로 된 글)') +
+    '<h3>이 부 없애기</h3>' + (near ? '<p>' + (p.items.length ? '조항 ' + p.items.length + '개는 지워지지 않고 "' + esc(partLabel(near)) + '"(으)로 옮겨집니다.' : '이 부에는 조항이 없습니다.') + '</p><button class="kill" data-act="pdel">이 부 없애기</button>'
+      : '<p>부가 하나뿐입니다. 부 표시를 없애려면 위의 부 제목을 비워 두세요.</p>') + '</div>';
+}
 function paperEnd() {
   const used = textRefs(), refs = allRefs();
   const chip = r => { const t = esc(BOOKS[r[0]][lang] + ' ' + r[1]); return used.some(u => covers(r, u)) ? '<span>' + t + '</span>' : '<button data-ref="' + r.join('|') + '" aria-label="' + t + ' 빼기">' + t + ' ✕</button>'; };
   const ot = refs.filter(r => BOOKS[r[0]].g < 10), nt = refs.filter(r => BOOKS[r[0]].g >= 10);
-  return '<div class="paper w end"><h3>1부 큰 제목</h3>' + edit('div', 'line', 'pt0', '1부 큰 제목', doc.parts[0].title) +
-    '<h3>2부 큰 제목</h3>' + edit('div', 'line', 'pt1', '2부 큰 제목', doc.parts[1].title) +
-    '<h3>맺음말</h3>' + edit('div', 'line', 'amen', '맺음말', doc.amen) +
+  return '<div class="paper w end"><h3>맺음말</h3>' + edit('div', 'line', 'amen', '맺음말', doc.amen) +
     '<h3>인용 성경 구절</h3><p>본문에 (요 8:32)처럼 쓴 구절은 저절로 여기에 들어가고, 개수도 저절로 맞춰집니다. ✕가 있는 구절은 지금 본문에는 없는 것입니다. 누르면 색인에서 빠집니다.</p>' +
     '<h3>구약 ' + ot.length + '곳</h3><div class="chips">' + ot.map(chip).join('') + '</div><h3>신약 ' + nt.length + '곳</h3><div class="chips">' + nt.map(chip).join('') + '</div></div>';
 }
@@ -200,17 +221,17 @@ function preview() {
   const cf = toCf(), l = lang, art = document.createElement('article'); art.className = 'art conf';
   const refs = allRefs();
   art.innerHTML = '<div class="tb">' + { ko: '신앙고백', en: 'Faith Confession', es: 'Confesión de fe' }[l] + '</div><div class="date">' + esc(host.dateLine(cf.date, l)) + '</div>' +
-    [['part1Title', 'part1'], ['part2Title', 'part2']].map(([t, a]) => '<section><h2>' + esc(cf[t][l]) + '</h2>' + host.articles(cf[a], l) + '</section>').join('') +
-    '<section class="amen">' + esc(cf.amen[l]) + '</section><section class="idx"><b>' + esc(cf.indexSummary[l]) + '</b>' + [...cf.otRefs[l], ...cf.ntRefs[l]].map(esc).join('<br>') + '</section>';
+    cf.parts.map(p => { const x = host.articles(p.items, l); return x && '<section>' + (p.title[l] ? '<h2>' + esc(p.title[l]) + '</h2>' : '') + x + '</section>'; }).join('') +
+    (cf.amen[l] ? '<section class="amen">' + esc(cf.amen[l]) + '</section>' : '') + '<section class="idx"><b>' + esc(cf.indexSummary[l]) + '</b>' + [...cf.otRefs[l], ...cf.ntRefs[l]].map(esc).join('<br>') + '</section>';
   return art;
 }
 function render(at) {
   const stage = $('stage'), open = $('toc') && $('toc').scrollTop; stage.textContent = '';
-  if (cur !== 'end' && !item()) cur = items()[0] ? items()[0].id : 'end';
+  if (cur !== 'end' && !item() && !part()) cur = items()[0] ? items()[0].id : 'end';
   if (view === 'write') {
-    stage.innerHTML = '<div class="desk"><button id="tocbtn" aria-controls="toc"></button><nav id="toc" aria-label="조항 목록"></nav>' + (cur === 'end' ? paperEnd() : paperItem()) + '</div>';
+    stage.innerHTML = '<div class="desk"><button id="tocbtn" aria-controls="toc"></button><nav id="toc" aria-label="조항 목록"></nav>' + (cur === 'end' ? paperEnd() : part() ? paperPart() : paperItem()) + '</div>';
     toc(); if (open) $('toc').scrollTop = open;
-    if (cur !== 'end') { const it = item(); if (!it.blocks.length) it.blocks.push({ id: uid(), t: 'p', x: empty3() }); it.blocks.forEach(b => body().append(makeEl(b))); }
+    if (item()) { const it = item(); if (!it.blocks.length) it.blocks.push({ id: uid(), t: 'p', x: empty3() }); it.blocks.forEach(b => body().append(makeEl(b))); }
     wire(); marks(); if (at) setCaret(at);
   } else {
     const v = document.createElement('div'); v.className = 'view ' + view;
@@ -341,13 +362,31 @@ function wire() {
     }
     if (b.dataset.ref) { commit(true); doc.refs = doc.refs.filter(r => r.join('|') !== b.dataset.ref); rebuild(); return; }
     const act = b.dataset.act; if (!act) return;
-    commit(true); const it = item(), list = partOf(it).items, i = list.indexOf(it);
+    commit(true); const P = doc.parts;
+    if (act === 'newpart') {
+      const p = { id: uid(), title: empty3(), num: 'each', items: [] }; P.push(p); cur = p.id; rebuild(); scrollTo(0, 0);
+      document.querySelector('.w [data-f=pt]').focus({ preventScroll: true }); return;
+    }
+    const pt = part();
+    if (pt) {
+      const k = P.indexOf(pt);
+      if (act === 'pup' || act === 'pdown') { const j = k + (act === 'pup' ? -1 : 1); if (!P[j]) return; P.splice(k, 1); P.splice(j, 0, pt); if (P[0].num === 'cont') P[0].num = 'each'; rebuild(); return; }
+      if (act === 'pdel') {
+        const near = P[k - 1] || P[k + 1]; if (!near) return;
+        k ? near.items.push(...pt.items) : near.items.unshift(...pt.items); P.splice(k, 1); if (P[0].num === 'cont') P[0].num = 'each';
+        rebuildAt(near.id, pt.id); toast((pt.items.length ? '부를 없애고 조항은 옮겼습니다' : '부를 없앴습니다') + '. 되돌리기를 누르면 돌아옵니다', 5000);
+      }
+      return;
+    }
+    const it = item(), own = partOf(it), list = own.items, i = list.indexOf(it);
     if (act === 'okay') { delete it.old[lang]; rebuild(); return; }
-    if (act === 'del') { list.splice(i, 1); const near = list[i] || list[i - 1]; rebuildAt(near ? near.id : 'end', it.id); toast('조항을 지웠습니다. 되돌리기를 누르면 돌아옵니다', 5000); return; }
-    const j = i + (act === 'up' ? -1 : 1); if (j < 0 || j >= list.length) return;
+    if (act === 'del') { list.splice(i, 1); const near = list[i] || list[i - 1]; rebuildAt(near ? near.id : own.id, it.id); toast('조항을 지웠습니다. 되돌리기를 누르면 돌아옵니다', 5000); return; }
+    const j = i + (act === 'up' ? -1 : 1); 
+    /* 부의 끝에서 더 옮기면 옆 부로 넘어간다 */
+    if (j < 0 || j >= list.length) { const to = P[P.indexOf(own) + (j < 0 ? -1 : 1)]; if (!to) return; list.splice(i, 1); j < 0 ? to.items.push(it) : to.items.unshift(it); rebuild(); toast('"' + partLabel(to) + '"(으)로 옮겼습니다'); return; }
     list.splice(i, 1); list.splice(j, 0, it); rebuild();
   });
-  w.addEventListener('change', e => { if (e.target.id === 'done') { item().done = e.target.checked; commit(true); } });
+  w.addEventListener('change', e => { if (e.target.id === 'done') { item().done = e.target.checked; commit(true); } if (e.target.name === 'num') { part().num = e.target.value; commit(true); } });
   w.addEventListener('compositionstart', () => { composing = true; });
   w.addEventListener('compositionend', () => { composing = false; commit(); marks(); });
   w.addEventListener('beforeinput', e => {
@@ -384,7 +423,7 @@ function buttons() {
   const els = view === 'write' ? selected() : [], cmd = n => document.querySelector('[data-cmd=' + n + ']');
   cmd('quote').classList.toggle('on', els.length > 0 && els.every(e => typeOf(e) === 'q'));
   let bold = false; try { bold = els.length > 0 && document.queryCommandState('bold'); } catch (e) {}
-  cmd('bold').classList.toggle('on', bold); cmd('quote').disabled = cmd('bold').disabled = cur === 'end';
+  cmd('bold').classList.toggle('on', bold); cmd('quote').disabled = cmd('bold').disabled = !item();
   cmd('undo').disabled = hpos < 1; cmd('redo').disabled = hpos >= hist.length - 1;
 }
 $('cmds').addEventListener('mousedown', e => e.preventDefault());
@@ -404,22 +443,26 @@ const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0
 function toCf() {
   const refs = allRefs(), ot = refs.filter(r => BOOKS[r[0]].g < 10).length;
   const by = nt => Object.fromEntries(LANGS.map(l => [l, refLines(refs, l, nt)]));
-  const part = p => p.items.filter(it => !blank(koText(it)) || LANGS.some(l => it.h[l])).map((it, n) => ({
-    h: Object.fromEntries(LANGS.map(l => [l, it.h[l] ? (n + 1) + '. ' + it.h[l] : ''])), done: !!it.done, old: it.old,
+  const full = it => LANGS.some(l => it.h[l] || it.blocks.some(b => !blank(b.x[l])));
+  let n = 0;
+  const parts = doc.parts.map(p => { if (p.num !== 'cont') n = 0; return { title: p.title, num: p.num, items: p.items.filter(full).map(it => { const no = p.num === 'none' ? 0 : ++n; return {
+    h: Object.fromEntries(LANGS.map(l => [l, it.h[l] ? (no ? no + '. ' : '') + it.h[l] : ''])), done: !!it.done, old: it.old,
     blocks: it.blocks.filter(b => LANGS.some(l => !blank(b.x[l]))).map(b => ({ t: b.t, x: b.x }))
-  }));
-  return copy({ ...(host.data() || {}), date: doc.date, part1Title: doc.parts[0].title, part1: part(doc.parts[0]), part2Title: doc.parts[1].title, part2: part(doc.parts[1]),
-    amen: doc.amen, indexSummary: host.indexTitle(ot, refs.length - ot), otRefs: by(false), ntRefs: by(true) });
+  }; }) }; }).filter(p => p.items.length);
+  const { part1, part2, part1Title, part2Title, ...rest } = host.data();
+  return copy({ ...rest, date: doc.date, parts, amen: doc.amen, indexSummary: host.indexTitle(ot, refs.length - ot), otRefs: by(false), ntRefs: by(true) });
 }
 $('publish').addEventListener('click', () => {
   commit(true); const all = items(), c = [];
-  const bad = all.filter(it => blank(it.h.ko) || it.blocks.every(b => blank(b.x.ko)));
-  c.push([!bad.length, '모든 조항에 제목과 본문이 있습니다', '제목이나 본문이 빈 조항이 ' + bad.length + '개 있습니다: ' + bad.map(i => i.h.ko || '제목 없음').join(', ')]);
-  ['en', 'es'].forEach(l => { const m = all.filter(i => missing(i, l)).length, o = all.filter(i => !missing(i, l) && i.old[l]).length;
+  const bad = all.filter(it => blank(it.h.ko) && partOf(it).num !== 'none' || it.blocks.every(b => blank(b.x.ko)));
+  c.push([!bad.length, '조항마다 제목과 본문이 있습니다', '제목이나 본문이 빈 조항이 ' + bad.length + '개 있습니다: ' + bad.map(label).join(', ')]);
+  const bare = doc.parts.filter(p => !p.items.length); if (bare.length) c.push([false, '', '조항이 없는 부는 홈페이지에 나오지 않습니다: ' + bare.map(partLabel).join(', ')]);
+  ['en', 'es'].forEach(l => { const pm = doc.parts.filter(p => partTodo(p, l)).length; if (pm) c.push([false, '', NAME[l] + '로 옮기지 않은 부 제목이 ' + pm + '개 있습니다']);
+    const m = all.filter(i => missing(i, l)).length, o = all.filter(i => !missing(i, l) && i.old[l]).length;
     c.push([!m && !o, NAME[l] + ' 번역', [m && NAME[l] + '로 옮길 조항이 ' + m + '개 있습니다. 빈 곳은 ' + NAME[l] + ' 화면에 나오지 않습니다', o && '한국어를 고친 뒤 ' + NAME[l] + '를 확인하지 않은 조항이 ' + o + '개 있습니다'].filter(Boolean).join('. ')]); });
   const n = allRefs().length - doc.refs.length; if (n > 0) c.push([true, '새로 인용한 성경 구절 ' + n + '곳을 색인에 넣습니다', '']);
   $('checks').innerHTML = c.map(x => '<li class="' + (x[0] ? 'ok' : 'no') + '">' + (x[0] ? '✓ ' + esc(x[1]) : esc(x[2])) + '</li>').join('');
-  $('pdate').value = doc.date; $('pubgo').disabled = !all.length || ENDS.some(f => blank(field(f).ko)); $('pub').hidden = false;
+  $('pdate').value = doc.date; $('pubgo').disabled = !all.length; $('pub').hidden = false;
 });
 $('today').addEventListener('click', () => { $('pdate').value = iso(new Date()); });
 $('pub').addEventListener('click', e => { if (e.target === $('pub') || e.target.closest('[data-close]')) $('pub').hidden = true; });
@@ -437,9 +480,9 @@ $('pubgo').addEventListener('click', async () => {
 /* ---------- 열기 ---------- */
 function fromCf(cf) {
   const three = o => Object.fromEntries(LANGS.map(l => [l, plain(o && o[l])]));
-  const part = arr => (arr || []).map(it => ({ id: uid(), h: Object.fromEntries(LANGS.map(l => [l, plain(it.h[l]).replace(/^\d+\.\s*/, '')])), done: !!it.done, old: it.old || {},
+  const list = p => (p.items || []).map(it => ({ id: uid(), h: Object.fromEntries(LANGS.map(l => [l, p.num === 'none' ? plain(it.h[l]) : plain(it.h[l]).replace(/^\d+\.\s*/, '')])), done: !!it.done, old: it.old || {},
     blocks: host.blocks(it).map(b => ({ id: uid(), t: b.t === 'q' ? 'q' : 'p', x: Object.fromEntries(LANGS.map(l => [l, safe(b.x[l])])) })) }));
-  return { date: cf.date || host.firstDate, parts: [{ title: three(cf.part1Title), items: part(cf.part1) }, { title: three(cf.part2Title), items: part(cf.part2) }], amen: three(cf.amen),
+  return { date: cf.date || host.firstDate, parts: host.parts(cf).map(p => ({ id: uid(), title: three(p.title), num: p.num || 'each', items: list(p) })), amen: three(cf.amen),
     refs: [...cf.otRefs.ko, ...cf.ntRefs.ko].flatMap(s => findRefs(s, 'ko')) };
 }
 function open() {
@@ -447,7 +490,8 @@ function open() {
   let use = draft;
   if (draft && draft.base !== base) use = confirm('임시저장한 뒤에 다른 곳에서 신앙고백이 다시 게시되었습니다.\n\n확인: 임시저장한 내용으로 열기\n취소: 지금 게시된 신앙고백으로 열기') && draft;
   doc = use ? use.doc : fromCf(cf);
-  const next = use && items().find(i => i.id === use.cur) || items().find(i => !i.done) || items()[0]; cur = next ? next.id : 'end';
+  doc.parts.forEach(p => { p.id = p.id || uid(); p.num = p.num || 'each'; }); /* 부를 고칠 수 없던 때의 임시저장 */
+  const next = use && [...items(), ...doc.parts].find(i => i.id === use.cur) || items().find(i => !i.done) || items()[0]; cur = next ? next.id : 'end';
   hist = [{ s: snap(), at: null, cur, lang }]; hpos = 0;
   $('edit').hidden = false; $('status').textContent = use ? '임시저장한 내용을 불러왔습니다' : '쓰는 대로 이 브라우저에 임시저장됩니다'; render(); scrollTo(0, 0);
 }

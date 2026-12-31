@@ -4747,6 +4747,12 @@
       });
       return out;
     }
+    /* 신앙고백의 부 목록 [{ title:{ko,en,es}, num, items }]. 부 제목은 비어 있어도 된다(제목 없이 조항만 이어짐).
+         num: 'each' 1번부터 · 'cont' 앞 부에 이어서 · 'none' 번호 없이. 예전 형식(part1·part2)도 읽는다. */
+    function casaConfessionParts(cf) {
+      if (Array.isArray(cf.parts)) return cf.parts;
+      return [{ title: cf.part1Title, num: 'each', items: cf.part1 || [] }, { title: cf.part2Title, num: 'each', items: cf.part2 || [] }];
+    }
     function casaConfessionArticles(arr, lang) {
       return arr.map(function (item) {
         const inner = casaConfessionBlocks(item).filter(function (b) { return b.x[lang]; }).map(function (b) {
@@ -5483,15 +5489,11 @@
         const ntTitle = lang === 'ko' ? '신약 (' + ntCount + '곳)' : (lang === 'en' ? 'New Testament (' + ntCount + ')' : 'Nuevo Testamento (' + ntCount + ')');
 
         root.innerHTML =
-          '<div class="confession-part">' +
-            '<h2>' + cf.part1Title[lang] + '</h2>' +
-            casaConfessionArticles(cf.part1, lang) +
-          '</div>' +
-          '<div class="confession-part">' +
-            '<h2>' + cf.part2Title[lang] + '</h2>' +
-            casaConfessionArticles(cf.part2, lang) +
-          '</div>' +
-          '<div class="confession-amen">' + cf.amen[lang] + '</div>' +
+          casaConfessionParts(cf).map(function (part) {
+            const inner = casaConfessionArticles(part.items, lang), title = escapeHtmlPublic(part.title[lang]);
+            return inner ? '<div class="confession-part">' + (title ? '<h2>' + title + '</h2>' : '') + inner + '</div>' : '';
+          }).join('') +
+          (cf.amen[lang] ? '<div class="confession-amen">' + escapeHtmlPublic(cf.amen[lang]) + '</div>' : '') +
           '<details class="confession-index">' +
             '<summary>' + casaConfessionIndexTitle(otCount, ntCount)[lang] + '</summary>' +
             '<div class="confession-index-body" style="margin-top:20px;">' +
@@ -6599,7 +6601,7 @@
         } catch (e) { return false; }
       }
       function renderConfessionPanel(el) {
-        const cf = SITE_DATA.confessionFull, all = cf.part1.concat(cf.part2), draft = readConfessionDraft();
+        const all = casaConfessionParts(SITE_DATA.confessionFull).reduce(function (list, p) { return list.concat(p.items); }, []), draft = readConfessionDraft();
         el.innerHTML =
           '<div class="admin-card">' +
             '<h3>신앙고백</h3>' +
@@ -6623,6 +6625,7 @@
         window.CasaConfessionHost = {
           data: function () { return JSON.parse(JSON.stringify(SITE_DATA.confessionFull)); },
           firstDate: CONFESSION_FIRST_DATE,
+          parts: casaConfessionParts,
           blocks: casaConfessionBlocks,
           articles: casaConfessionArticles,
           dateLine: casaConfessionDateLine,
@@ -6646,7 +6649,7 @@
         };
         fr.id = 'confession-editor-frame';
         fr.title = '신앙고백 고치기';
-        fr.src = 'confession-editor.html?v=20261231';
+        fr.src = 'confession-editor.html?v=20261231b';
         fr.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:6500;background:#fff;';
         document.body.appendChild(fr);
       }
