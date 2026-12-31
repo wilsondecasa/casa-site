@@ -2981,9 +2981,7 @@
       <section class="section">
         <div class="wrap">
 
-          <div class="confession-meta" lang-ko>나의 신앙고백 · 2026. 10. 23</div>
-          <div class="confession-meta" lang-en>My Confession of Faith · Oct 23, 2026</div>
-          <div class="confession-meta" lang-es>Mi confesión de fe · 23 de octubre de 2026</div>
+          <div class="confession-meta" id="confession-date"></div>
 
           <!-- JS에서 3개 국어 신앙고백 1부·2부 및 성경 구절 색인을 깔끔하게 렌더링 -->
           <div id="confession-render-root"></div>
@@ -4734,6 +4732,48 @@
       return out;
     }
 
+    /* 신앙고백 조항의 본문 (2026-12-31 새 편집 화면, confession-editor.js가 저장하는 형식)
+         item.blocks = [{ t:'q'(성경 구절)|'p'(문단), x:{ko,en,es} }]
+       예전 형식(q·p 배열)은 여기서 바꿔 읽는다. 공개 화면과 편집 화면의 미리보기가 같은 함수를 쓴다. */
+    const CONFESSION_FIRST_DATE = '2026-10-23';
+    function casaConfessionBlocks(item) {
+      if (Array.isArray(item.blocks)) return item.blocks;
+      const out = [];
+      ['q', 'p'].forEach(function (t) {
+        const o = item[t] || {}, ko = o.ko || [], en = o.en || [], es = o.es || [];
+        for (let i = 0; i < Math.max(ko.length, en.length, es.length); i++) {
+          out.push({ t: t, x: { ko: ko[i] || '', en: en[i] || '', es: es[i] || '' } });
+        }
+      });
+      return out;
+    }
+    function casaConfessionArticles(arr, lang) {
+      return arr.map(function (item) {
+        const inner = casaConfessionBlocks(item).filter(function (b) { return b.x[lang]; }).map(function (b) {
+          return b.t === 'q' ? '<blockquote>' + b.x[lang] + '</blockquote>' : '<p>' + b.x[lang] + '</p>';
+        }).join('');
+        /* 아직 옮기지 않은 조항은 그 언어 화면에 빈 제목으로 나오지 않게 건너뛴다 */
+        if (!item.h[lang] && !inner) return '';
+        const title = String(item.h[lang] || '').replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; });
+        return '<div class="confession-item">' + (title ? '<h3>' + title + '</h3>' : '') + inner + '</div>';
+      }).join('');
+    }
+    function casaConfessionDateLine(date, lang) {
+      const d = String(date || CONFESSION_FIRST_DATE).split('-').map(Number);
+      if (lang === 'en') return 'My Confession of Faith · ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d[1] - 1] + ' ' + d[2] + ', ' + d[0];
+      if (lang === 'es') return 'Mi confesión de fe · ' + d[2] + ' de ' + ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][d[1] - 1] + ' de ' + d[0];
+      return '나의 신앙고백 · ' + d[0] + '. ' + d[1] + '. ' + d[2];
+    }
+
+    /* 성경 색인 제목. 개수는 실제 목록에서 센다 */
+    function casaConfessionIndexTitle(o, n) {
+      return {
+        ko: '인용 성경 구절 보기 — 구약 ' + o + '곳 · 신약 ' + n + '곳, 모두 ' + (o + n) + '곳',
+        en: 'View Cited Scripture — Old Testament ' + o + ' · New Testament ' + n + ', ' + (o + n) + ' total',
+        es: 'Ver las Escrituras citadas — Antiguo Testamento ' + o + ' · Nuevo Testamento ' + n + ', ' + (o + n) + ' en total'
+      };
+    }
+
     let SITE_DATA = null;
     let CASA_DATA_READY = false;
     let CASA_LAST_SYNCED_JSON = null;
@@ -5432,39 +5472,28 @@
         const lang = getLang();
         const cf = SITE_DATA.confessionFull;
 
-        function renderArticles(arr) {
-          return arr.map(function (item) {
-            const quotes = (item.q[lang] || []).map(function (qText) {
-              return '<blockquote>' + qText + '</blockquote>';
-            }).join('');
-            const paras = (item.p[lang] || []).map(function (pText) {
-              return '<p>' + pText + '</p>';
-            }).join('');
-            return (
-              '<div class="confession-item">' +
-                '<h3>' + item.h[lang] + '</h3>' +
-                quotes +
-                paras +
-              '</div>'
-            );
-          }).join('');
+        const dateEl = document.getElementById('confession-date');
+        if (dateEl) dateEl.textContent = casaConfessionDateLine(cf.date, lang);
+        function countRefs(lines) {
+          return lines.reduce(function (n, line) { return n + line.split(/ · |, /).length; }, 0);
         }
+        const otCount = countRefs(cf.otRefs.ko), ntCount = countRefs(cf.ntRefs.ko);
 
-        const otTitle = lang === 'ko' ? '구약 (27곳)' : (lang === 'en' ? 'Old Testament (27)' : 'Antiguo Testamento (27)');
-        const ntTitle = lang === 'ko' ? '신약 (96곳)' : (lang === 'en' ? 'New Testament (96)' : 'Nuevo Testamento (96)');
+        const otTitle = lang === 'ko' ? '구약 (' + otCount + '곳)' : (lang === 'en' ? 'Old Testament (' + otCount + ')' : 'Antiguo Testamento (' + otCount + ')');
+        const ntTitle = lang === 'ko' ? '신약 (' + ntCount + '곳)' : (lang === 'en' ? 'New Testament (' + ntCount + ')' : 'Nuevo Testamento (' + ntCount + ')');
 
         root.innerHTML =
           '<div class="confession-part">' +
             '<h2>' + cf.part1Title[lang] + '</h2>' +
-            renderArticles(cf.part1) +
+            casaConfessionArticles(cf.part1, lang) +
           '</div>' +
           '<div class="confession-part">' +
             '<h2>' + cf.part2Title[lang] + '</h2>' +
-            renderArticles(cf.part2) +
+            casaConfessionArticles(cf.part2, lang) +
           '</div>' +
           '<div class="confession-amen">' + cf.amen[lang] + '</div>' +
           '<details class="confession-index">' +
-            '<summary>' + cf.indexSummary[lang] + '</summary>' +
+            '<summary>' + casaConfessionIndexTitle(otCount, ntCount)[lang] + '</summary>' +
             '<div class="confession-index-body" style="margin-top:20px;">' +
               '<div><h4>' + otTitle + '</h4><ul>' +
                 (cf.otRefs[lang] || cf.otRefs.ko).map(function (r) { return '<li>' + r + '</li>'; }).join('') +
@@ -6255,6 +6284,7 @@
       const TABS = [
         { id: 'live', label: '✏️ 페이지 편집' },
         { id: 'posts', label: '블로그 관리' },
+        { id: 'confession', label: '신앙고백' },
         { id: 'homeabout', label: '홈 · 소개 문구' },
         { id: 'sections', label: '섹션 관리' },
         { id: 'donate', label: '후원 설정' },
@@ -6281,6 +6311,7 @@
         const el = document.getElementById('admin-panels');
         if (!el) return;
         if (activeTab === 'posts') renderPostsPanel(el);
+        else if (activeTab === 'confession') renderConfessionPanel(el);
         else if (activeTab === 'homeabout') renderHomeAboutPanel(el);
         else if (activeTab === 'sections') renderSectionsPanel(el);
         else if (activeTab === 'donate') renderDonatePanel(el);
@@ -6551,6 +6582,71 @@
         fr.id = 'blog-editor-frame';
         fr.title = '블로그 글쓰기';
         fr.src = 'blog-editor.html?v=20261231';
+        fr.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:6500;background:#fff;';
+        document.body.appendChild(fr);
+      }
+
+      /* ==================== 1-2. 신앙고백 (2026-12-31) ====================
+         편집 화면은 confession-editor.html(iframe). 데이터는 아래 CasaConfessionHost로만 주고받는다. */
+      const CONFESSION_DRAFT = 'casa-confession-draft';
+      function readConfessionDraft() {
+        try { return JSON.parse(localStorage.getItem(CONFESSION_DRAFT)); } catch (e) { return null; }
+      }
+      function writeConfessionDraft(draft) {
+        try {
+          if (draft) localStorage.setItem(CONFESSION_DRAFT, JSON.stringify(draft)); else localStorage.removeItem(CONFESSION_DRAFT);
+          return true;
+        } catch (e) { return false; }
+      }
+      function renderConfessionPanel(el) {
+        const cf = SITE_DATA.confessionFull, all = cf.part1.concat(cf.part2), draft = readConfessionDraft();
+        el.innerHTML =
+          '<div class="admin-card">' +
+            '<h3>신앙고백</h3>' +
+            '<p class="admin-card-desc">조항을 하나씩 열어 한국어, 영어, 스페인어로 고칩니다. 게시하기 전까지는 홈페이지가 바뀌지 않습니다.</p>' +
+            '<p style="font-size:14px;margin-bottom:16px;">게시된 조항 ' + all.length + '개 중 완성 ' + all.filter(function (i) { return i.done; }).length + '개' +
+              (draft ? ' · <b>고치던 내용이 임시저장되어 있습니다</b>' : '') + '</p>' +
+            '<button type="button" class="admin-save-btn" id="confession-open-btn">' + (draft ? '이어서 고치기' : '신앙고백 고치기') + '</button> ' +
+            (draft ? '<button type="button" class="admin-ghost-btn" id="confession-drop-btn">고친 내용 버리기</button>' : '') +
+          '</div>';
+        document.getElementById('confession-open-btn').addEventListener('click', openConfessionEditor);
+        const drop = document.getElementById('confession-drop-btn');
+        if (drop) drop.addEventListener('click', function () {
+          if (!confirm('게시하지 않은 내용을 지우시겠습니까? 되돌릴 수 없습니다.')) return;
+          writeConfessionDraft(null);
+          renderPanels();
+        });
+      }
+      function openConfessionEditor() {
+        if (document.getElementById('confession-editor-frame')) return;
+        const fr = document.createElement('iframe');
+        window.CasaConfessionHost = {
+          data: function () { return JSON.parse(JSON.stringify(SITE_DATA.confessionFull)); },
+          firstDate: CONFESSION_FIRST_DATE,
+          blocks: casaConfessionBlocks,
+          articles: casaConfessionArticles,
+          dateLine: casaConfessionDateLine,
+          indexTitle: casaConfessionIndexTitle,
+          draft: readConfessionDraft,
+          saveDraft: writeConfessionDraft,
+          publish: function (cf) {
+            const before = SITE_DATA.confessionFull;
+            SITE_DATA.confessionFull = cf;
+            return saveSiteData().then(function (ok) {
+              if (!ok) SITE_DATA.confessionFull = before;
+              refreshPublicSite();
+              return ok;
+            });
+          },
+          close: function () {
+            fr.remove();
+            window.CasaConfessionHost = null;
+            if (activeTab === 'confession') renderPanels();
+          }
+        };
+        fr.id = 'confession-editor-frame';
+        fr.title = '신앙고백 고치기';
+        fr.src = 'confession-editor.html?v=20261231';
         fr.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:6500;background:#fff;';
         document.body.appendChild(fr);
       }

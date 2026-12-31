@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>신앙고백 고치기 · CASA 관리자</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="blog-editor.css?v=20261231">
+<link rel="stylesheet" href="confession-editor.css?v=20261231">
+</head>
+<body>
+
+<p id="alone" hidden>이 화면은 <a href="./#admin">관리자 페이지</a>의 신앙고백에서 열어 주세요.</p>
+
+<div id="edit" hidden>
+  <div class="top">
+    <button class="plain" id="back">← 관리자 화면</button>
+    <span id="status" role="status"></span>
+    <div class="seg" id="views" role="group" aria-label="보기">
+      <button data-view="write" class="on">쓰기</button><button data-view="pc">PC로 보기</button><button data-view="phone">휴대폰으로 보기</button>
+    </div>
+    <button class="go" id="publish">게시</button>
+  </div>
+  <div class="tools" id="tools">
+    <div class="seg" id="langs" role="group" aria-label="언어">
+      <button data-lang="ko" class="on">한국어</button><button data-lang="en">English</button><button data-lang="es">Español</button>
+    </div>
+    <div class="cmds" id="cmds">
+      <button data-cmd="undo">되돌리기</button>
+      <button data-cmd="redo">다시 하기</button>
+      <i></i>
+      <button data-cmd="quote">성경 구절</button>
+      <button data-cmd="bold"><b>굵게</b></button>
+    </div>
+  </div>
+  <main id="stage"></main>
+</div>
+
+<div class="pop" id="pub" hidden>
+  <div class="pbox small" role="dialog" aria-modal="true" aria-labelledby="utitle">
+    <h2 id="utitle">게시하기 전에</h2>
+    <ul id="checks"></ul>
+    <div class="daterow"><label for="pdate">신앙고백 날짜</label><input type="date" id="pdate"><button type="button" class="plain" id="today">오늘로</button></div>
+    <div class="pend"><button class="plain" data-close>더 고치기</button><button class="go" id="pubgo">이대로 게시</button></div>
+  </div>
+</div>
+
+<div id="toast" role="status" hidden></div>
+<script src="confession-editor.js?v=20261231"></script>
+</body>
+</html>

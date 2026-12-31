@@ -1,0 +1,72 @@
+/* 신앙고백 편집 화면. 막대·단추·창 모양은 blog-editor.css를 함께 쓴다. */
+.desk{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start}
+#toc{position:sticky;top:122px;height:calc(100vh - 122px);overflow-y:auto;border-right:1px solid var(--line);padding:18px 12px 40px}
+#toc h2{font:700 14px/1.5 var(--serif);color:var(--deep);margin:22px 10px 6px}
+#toc h2:first-of-type{margin-top:4px}
+#toc button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;white-space:normal;padding:6px 10px;font-size:14.5px;line-height:1.4}
+#toc button:hover{background:#f5f5f3}
+#toc .on{background:var(--tint);color:var(--deep);font-weight:700}
+#toc .n{flex:none;width:22px;text-align:right;color:var(--text);font-weight:400}
+#toc .t{flex:1}
+#toc small{flex:none;font-size:12.5px;font-weight:700;color:var(--green)}
+#toc small.todo{color:var(--red)}
+#toc .add{color:var(--green);font-size:14px;padding-left:42px}
+#prog{margin:0 10px 14px;font-size:14px;color:var(--text)}
+#tocbtn{display:none}
+
+.paper{width:100%;max-width:808px;padding:34px 24px 90px;margin:0 auto}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:2px;font-size:14px;margin-bottom:20px}
+.bar span{color:var(--text);margin-right:auto}
+.bar button{font-size:14px;padding:0 10px}
+.bar button:hover{background:var(--alt)}
+.bar .del{color:var(--red)}
+.paper h1{font:700 28px/1.4 var(--serif);margin:0 0 20px;word-break:keep-all}
+.paper .body{padding:0;min-height:180px}
+.paper .body>p{font:17px/1.9 var(--serif);margin:0 0 18px}
+.paper .body>blockquote{font:italic 16px/1.85 var(--serif);margin:0 0 18px;padding:14px 20px;border-left:3px solid var(--green);background:var(--tint)}
+.w .body>blockquote.empty::before{color:#64756c}
+.done{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line);cursor:pointer}
+.done input{width:20px;height:20px;accent-color:var(--green)}
+.move{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.src{background:#f5f5f3;border-radius:6px;padding:4px 20px;margin-bottom:26px;color:#444}
+.src summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:700}
+.src p{font:15px/1.8 var(--serif);margin:0 0 12px;word-break:keep-all}
+.stale{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:#F4E4DC;border-radius:6px;padding:8px 8px 8px 20px;margin-bottom:16px;font-size:14.5px;word-break:keep-all}
+.stale span{flex:1 1 260px}
+.stale button{background:#fff;font-size:14px}
+
+.end label,.end h3{display:block;font:700 15px/1.5 var(--sans);margin:28px 0 6px}
+.line{font:17px/1.7 var(--serif);border:1px solid #bbb;border-radius:4px;padding:9px 14px;outline-offset:2px;position:relative}
+.end p{font-size:14.5px;color:var(--text);margin:0 0 12px;word-break:keep-all}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span,.chips button{font-size:14px;min-height:36px;padding:5px 11px;border-radius:4px;background:var(--tint);color:var(--deep)}
+.chips button{background:#fff;color:var(--ink);border:1px solid #bbb}
+.chips button:hover{border-color:var(--red);color:var(--red)}
+
+/* 미리보기: 홈페이지 신앙고백 페이지와 같은 모양 (index.html의 .confession-*) */
+.conf{font:15px/1.75 var(--serif);color:#737373}
+.conf .tb{background:#eee;padding:32px 24px;border-bottom:1px solid var(--line);font:700 22px/1.4 var(--serif);color:var(--ink);letter-spacing:.05em}
+.conf .date{text-align:center;font-size:13.5px;color:#8a8a8a;margin:60px 0 52px}
+.conf section{max-width:760px;width:88%;margin:0 auto 60px}
+.conf h2{font:700 21px/1.6 var(--serif);color:var(--deep);margin:0 0 34px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.conf h3{font:700 17.5px/1.6 var(--serif);color:var(--ink);margin:38px 0 14px}
+.conf blockquote{margin:0 0 8px;padding:14px 20px;border-left:3px solid var(--green);background:var(--tint);font-size:14px;font-style:italic;color:var(--ink)}
+.conf p{margin:0 0 13px}
+.conf blockquote+p{margin-top:16px}
+.conf .amen{border-top:1px solid var(--line);padding-top:34px;text-align:center;font-style:italic;font-size:16.5px;color:var(--ink)}
+.conf .idx{font-size:12.5px}
+.conf .idx b{display:block;font-size:14px;color:#1E4259;margin-bottom:10px}
+
+.daterow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+.daterow input{min-height:44px;border:1px solid #999;border-radius:4px;padding:0 10px}
+
+@media(max-width:900px){
+  .desk{display:block}
+  #tocbtn{display:flex;align-items:center;justify-content:space-between;width:100%;border-bottom:1px solid var(--line);border-radius:0;padding:0 16px;font-weight:700}
+  #toc{display:none;position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  #toc.open{display:block}
+  .paper{padding:20px 16px 70px}
+  .paper h1{font-size:24px}
+  .bar span{flex:1 0 100%}
+  .bar button:first-of-type{padding-left:0}
+}
