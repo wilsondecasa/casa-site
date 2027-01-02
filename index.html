@@ -2329,6 +2329,41 @@
     }
 
     /* ==========================================================================
+       13-2. 겨자씨 장학금 (#scholarship, 홈 소개 칸, 후원 페이지 안내 줄)
+       ========================================================================== */
+    .ms-intro { background: var(--green-deep); color: #fff; padding: 84px 0; text-align: center; }
+    .ms-intro h2 { color: #fff; font-size: clamp(28px, 4.6vw, 46px); line-height: 1.35; }
+    .ms-lead { max-width: 34em; margin: 24px auto 0; font-size: 17px; line-height: 1.9; word-break: keep-all; }
+    .ms-verse { margin: 44px 0 0; font-size: 16px; line-height: 1.9; color: var(--green-tint); }
+    .ms-verse cite { display: block; margin-top: 8px; font-size: 14px; font-style: normal; }
+    .ms-col { max-width: 800px; }
+    .ms-col h3 { margin: 64px 0 18px; font-size: 24px; line-height: 1.45; color: var(--green-deep); }
+    .ms-col p { margin-bottom: 14px; color: var(--heading); font-size: 16.5px; line-height: 1.9; word-break: keep-all; }
+    .ms-facts, .ms-promises { margin: 0; }
+    .ms-facts > div { display: grid; grid-template-columns: 8em 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--border); }
+    .ms-facts dt, .ms-promises dt { font-weight: 700; color: var(--green-deep); }
+    .ms-facts dd, .ms-promises dd { margin: 0; color: var(--heading); word-break: keep-all; }
+    .ms-steps { margin: 0; padding-left: 1.5em; color: var(--heading); font-size: 16.5px; }
+    .ms-steps li { padding: 6px 0 6px 6px; word-break: keep-all; }
+    .ms-steps li::marker { color: var(--green); font-weight: 700; }
+    .ms-promises { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 44px; }
+    .ms-promises dd { margin-top: 6px; }
+    .ms-join { background: var(--green-tint); padding: 64px 0; }
+    .ms-join h3 { margin-top: 0; }
+    .ms-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .ms-home { background: var(--green-tint); padding: 72px 0; text-align: center; }
+    .ms-home h2 { color: var(--green-deep); font-size: clamp(26px, 3.4vw, 36px); }
+    .ms-home p { max-width: 34em; margin: 14px auto 28px; color: var(--heading); font-size: 16.5px; word-break: keep-all; }
+    .ms-donate { margin-top: 32px; text-align: center; color: var(--heading); }
+    .ms-donate a { color: var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+    @media (max-width: 600px) {
+      .ms-intro { padding: 60px 0; }
+      .ms-facts > div { grid-template-columns: 1fr; gap: 2px; }
+      .ms-promises { grid-template-columns: 1fr; gap: 24px; }
+      .ms-actions .btn { width: 100%; }
+    }
+
+    /* ==========================================================================
        14. 반응형 미디어 쿼리 (태블릿 / 모바일)
        ========================================================================== */
     @media (max-width: 920px) {
@@ -2874,6 +2909,10 @@
       <a class="nav-link" data-page="about" href="#about" lang-en>About</a>
       <a class="nav-link" data-page="about" href="#about" lang-es>Acerca de</a>
 
+      <a class="nav-link" data-page="scholarship" href="#scholarship" lang-ko>장학금</a>
+      <a class="nav-link" data-page="scholarship" href="#scholarship" lang-en>Scholarship</a>
+      <a class="nav-link" data-page="scholarship" href="#scholarship" lang-es>Beca</a>
+
       <a class="donate-nav" data-page="donate" href="#donate" lang-ko>후원하기</a>
       <a class="donate-nav" data-page="donate" href="#donate" lang-en>Donate</a>
       <a class="donate-nav" data-page="donate" href="#donate" lang-es>Donar</a>
@@ -2929,6 +2968,21 @@
       <!-- 사역 여정과 계획 (관리자 페이지에서 전체 편집 가능 — 기존 "준비 여정"+"사역 계획" 대체) -->
       <section class="mp2-section" data-sec-id="mission-journey">
         <div class="wrap" id="mission-journey-root"></div>
+      </section>
+
+      <!-- 겨자씨 장학금 소개 (2027-01-02) -->
+      <section class="ms-home" data-sec-id="scholarship">
+        <div class="wrap">
+          <h2 lang-ko>겨자씨 장학금</h2>
+          <h2 lang-en>Mustard Seed Scholarship</h2>
+          <h2 lang-es>Beca Grano de Mostaza</h2>
+          <p lang-ko>커피 모금함에 모인 작은 마음으로, 카베카르 어린이 한 명의 한 학기를 돕는 장학금을 시작합니다.</p>
+          <p lang-en>With small gifts gathered in a coffee shop donation box, we are starting a scholarship to help one Cabécar child through one school semester.</p>
+          <p lang-es>Con las pequeñas ofrendas reunidas en la alcancía de nuestra tienda de café, comenzamos una beca para ayudar a un niño cabécar durante un semestre escolar.</p>
+          <a class="btn btn-ghost" href="#scholarship" lang-ko>겨자씨 장학금 알아보기 →</a>
+          <a class="btn btn-ghost" href="#scholarship" lang-en>About the scholarship →</a>
+          <a class="btn btn-ghost" href="#scholarship" lang-es>Conocer la beca →</a>
+        </div>
       </section>
 
       <!-- 동역 요청 배너 -->
@@ -3064,6 +3118,162 @@
     </div>
 
     <!-- ==========================================================================
+         PAGE 3-2: 겨자씨 장학금 (#scholarship) — 2027-01-02. 글은 장학금 제안서를 홈페이지 독자에 맞게 줄인 것.
+         제안서를 고치면 세 언어 글을 여기도 함께 고칠 것.
+         ========================================================================== -->
+    <div class="page" id="page-scholarship">
+      <div class="page-title-bar">
+        <div class="wrap">
+          <div class="dot">✓</div>
+          <h1 lang-ko>겨자씨 장학금</h1>
+          <h1 lang-en>Mustard Seed Scholarship</h1>
+          <h1 lang-es>Beca Grano de Mostaza</h1>
+        </div>
+      </div>
+      <div class="ms-body" lang-ko>
+        <section class="ms-intro">
+          <div class="wrap">
+            <h2>작은 씨앗으로<br>아이의 꿈을 심습니다</h2>
+            <p class="ms-lead">아이들 마음에는 저마다 하나님이 주신 꿈이 있습니다. 겨자씨 장학금은 그 꿈이 자라도록, 카베카르 어린이 한 명이 한 학기를 끝까지 다닐 수 있게 돕는 장학금입니다.</p>
+            <blockquote class="ms-verse">나는 심었고 아볼로는 물을 주었으되<br>오직 하나님께서 자라나게 하셨나니<cite>고린도전서 3장 6절</cite></blockquote>
+          </div>
+        </section>
+        <section class="section">
+          <div class="wrap ms-col">
+            <dl class="ms-facts">
+              <div><dt>누구에게</dt><dd>학업을 이어 가고 싶은 열정이 많은 카베카르 어린이. 처음에는 한 명입니다.</dd></div>
+              <div><dt>언제부터</dt><dd>2027년 1학기(3월)부터 시작하려고 합니다. 한 학기씩 돕고, 학기가 끝날 때마다 돌아보며 이어 갈지 정합니다.</dd></div>
+              <div><dt>무엇을</dt><dd>학업에 필요한 것을 돕습니다.</dd></div>
+              <div><dt>어떻게</dt><dd>아이 곁에 계신 현지 선교사를 통해 전합니다.</dd></div>
+            </dl>
+            <h3>첫 씨앗은 커피 모금함입니다</h3>
+            <p>겨자씨는 아주 작지만, 자라면 새들이 깃드는 나무가 됩니다(마태복음 13장 31~32절).</p>
+            <p>이 장학금의 첫 씨앗은 저희 매장의 작은 모금함입니다. 손님들이 커피를 마시고 조금씩 넣어 주신 마음이 약 90달러가 되었습니다. 큰돈은 아니지만 이만큼으로 시작하려고 합니다. 모금은 계속하고 있습니다.</p>
+            <p>한 아이로 시작하는 까닭이 있습니다. 한 아이를 끝까지 돕는 것이 여러 아이에게 큰 약속을 하는 것보다 낫다고 생각합니다.</p>
+            <h3>아이는 이렇게 정합니다</h3>
+            <ol class="ms-steps">
+              <li>현지 선교사가 배우려는 열정이 많은 아이를 추천합니다.</li>
+              <li>배우고 싶은 마음과 가정 형편, 학교까지의 거리를 살펴 선교사와 CASA가 함께 정합니다.</li>
+              <li>보호자와 아이가 내용을 이해하고 함께 동의한 뒤에 시작합니다.</li>
+            </ol>
+            <h3>저희의 약속</h3>
+            <dl class="ms-promises">
+              <div><dt>모인 만큼 약속합니다</dt><dd>지금 모인 금액으로 도울 수 있는 것만 아이에게 약속합니다.</dd></div>
+              <div><dt>약속은 지킵니다</dt><dd>한번 약속한 장학금은 끝까지 책임집니다.</dd></div>
+              <div><dt>아이를 지킵니다</dt><dd>아이의 이름과 마을을 공개하지 않습니다. 사진은 보호자와 아이가 함께 동의한 것만 씁니다.</dd></div>
+              <div><dt>따로 관리하고 알립니다</dt><dd>장학금은 데이케어센터 후원금이나 운영비와 나누어 기록하고, 학기마다 받은 돈과 쓴 돈을 알립니다.</dd></div>
+            </dl>
+          </div>
+        </section>
+        <section class="ms-join">
+          <div class="wrap ms-col">
+            <h3>함께 물을 주시겠습니까</h3>
+            <p>지금 저희는 아이를 추천하고 곁에서 돌봐 주실 현지 선교사를 찾고 있습니다. 아는 분이 계시면 소개해 주세요.</p>
+            <p>장학금에 마음을 보태고 싶으신 분도 편하게 연락 주세요.</p>
+            <div class="ms-actions">
+              <button type="button" class="btn btn-primary" data-inquiry-jump="partner">장학금 문의하기 →</button>
+              <button type="button" class="btn btn-ghost" data-prayer-jump="true">기도로 함께하기</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="ms-body" lang-en>
+        <section class="ms-intro">
+          <div class="wrap">
+            <h2>A small seed,<br>planted for a child’s dream</h2>
+            <p class="ms-lead">Every child carries a dream that God has given. The Mustard Seed Scholarship helps one Cabécar child stay in school through a whole semester, so that the dream can grow.</p>
+            <blockquote class="ms-verse">I planted, Apollos watered,<br>but God gave the growth.<cite>1 Corinthians 3:6, ESV</cite></blockquote>
+          </div>
+        </section>
+        <section class="section">
+          <div class="wrap ms-col">
+            <dl class="ms-facts">
+              <div><dt>For whom</dt><dd>Cabécar children with a strong desire to keep studying, beginning with one child.</dd></div>
+              <div><dt>When</dt><dd>We hope to begin with the first semester of 2027 (March). We help one semester at a time, and at the end of each we look back and decide whether to continue.</dd></div>
+              <div><dt>What</dt><dd>What the child needs for school.</dd></div>
+              <div><dt>How</dt><dd>Through local missionaries who are close to the child.</dd></div>
+            </dl>
+            <h3>The first seed is a coffee shop donation box</h3>
+            <p>A mustard seed is very small, but it grows into a tree where birds make their home (Matthew 13:31–32).</p>
+            <p>The first seed of this scholarship is a small donation box in our shop. Our customers put in a little at a time as they enjoyed their coffee, and it has become about 90 US dollars. It is not a large sum, but we would like to begin with this. We are continuing to raise funds.</p>
+            <p>There is a reason we begin with one child. We believe it is better to help one child to the end than to make big promises to many.</p>
+            <h3>How the child is chosen</h3>
+            <ol class="ms-steps">
+              <li>A local missionary recommends a child who is eager to learn.</li>
+              <li>The missionary and CASA decide together, considering the child’s desire to learn, the family’s situation and the distance to school.</li>
+              <li>We begin only after the child and the guardian understand the scholarship and both agree to it.</li>
+            </ol>
+            <h3>Our promises</h3>
+            <dl class="ms-promises">
+              <div><dt>We promise only what we have</dt><dd>We promise a child only what the funds already gathered can cover.</dd></div>
+              <div><dt>We keep our promise</dt><dd>Once we have promised a scholarship, we carry it through to the end.</dd></div>
+              <div><dt>We protect the child</dt><dd>We do not make the child’s name or village public. We use only photos that both the guardian and the child have agreed to.</dd></div>
+              <div><dt>We keep it separate and report</dt><dd>Scholarship funds are recorded apart from daycare center donations and running costs, and each semester we share what was received and spent.</dd></div>
+            </dl>
+          </div>
+        </section>
+        <section class="ms-join">
+          <div class="wrap ms-col">
+            <h3>Will you water with us?</h3>
+            <p>We are looking for local missionaries who can recommend a child and care for that child up close. If you know someone, please introduce us.</p>
+            <p>If you would like to add to the scholarship, please write to us too.</p>
+            <div class="ms-actions">
+              <button type="button" class="btn btn-primary" data-inquiry-jump="partner">Ask about the scholarship →</button>
+              <button type="button" class="btn btn-ghost" data-prayer-jump="true">Join in prayer</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="ms-body" lang-es>
+        <section class="ms-intro">
+          <div class="wrap">
+            <h2>Una pequeña semilla<br>para el sueño de un niño</h2>
+            <p class="ms-lead">Cada niño lleva en el corazón un sueño que Dios le ha dado. La Beca Grano de Mostaza ayuda a un niño cabécar a completar un semestre escolar, para que ese sueño pueda crecer.</p>
+            <blockquote class="ms-verse">Yo planté, Apolos regó;<br>pero el crecimiento lo ha dado Dios.<cite>1 Corintios 3:6, RVR1960</cite></blockquote>
+          </div>
+        </section>
+        <section class="section">
+          <div class="wrap ms-col">
+            <dl class="ms-facts">
+              <div><dt>Para quién</dt><dd>Niños y niñas cabécares con muchas ganas de seguir estudiando; al comienzo, uno solo.</dd></div>
+              <div><dt>Cuándo</dt><dd>Esperamos comenzar en el primer semestre de 2027 (marzo). Ayudamos un semestre a la vez y, al final de cada uno, revisamos y decidimos si continuar.</dd></div>
+              <div><dt>Qué</dt><dd>Lo que el niño necesita para estudiar.</dd></div>
+              <div><dt>Cómo</dt><dd>Por medio de misioneros locales que están cerca del niño.</dd></div>
+            </dl>
+            <h3>La primera semilla es una alcancía</h3>
+            <p>El grano de mostaza es muy pequeño, pero crece hasta ser un árbol donde anidan las aves (Mateo 13:31-32).</p>
+            <p>La primera semilla de esta beca es una pequeña alcancía en nuestra tienda. Nuestros clientes fueron dejando un poco cada vez que tomaban café, y se han reunido unos 90 dólares estadounidenses. No es una gran suma, pero queremos comenzar con esto. Seguimos reuniendo fondos.</p>
+            <p>Hay una razón para comenzar con un solo niño. Creemos que es mejor ayudar a uno hasta el final que hacer grandes promesas a muchos.</p>
+            <h3>Cómo se elige al niño</h3>
+            <ol class="ms-steps">
+              <li>Un misionero local recomienda a un niño con muchas ganas de aprender.</li>
+              <li>El misionero y CASA deciden juntos, considerando el deseo de aprender, la situación de la familia y la distancia a la escuela.</li>
+              <li>Comenzamos solo cuando el niño y su encargado comprenden la beca y ambos dan su consentimiento.</li>
+            </ol>
+            <h3>Nuestros compromisos</h3>
+            <dl class="ms-promises">
+              <div><dt>Prometemos solo lo que tenemos</dt><dd>Nos comprometemos con el niño solo a lo que alcance con lo ya reunido.</dd></div>
+              <div><dt>Cumplimos lo prometido</dt><dd>Una vez prometida la beca, respondemos por ella hasta el final.</dd></div>
+              <div><dt>Protegemos al niño</dt><dd>No hacemos público el nombre del niño ni el de su comunidad. Usamos únicamente las fotos que el niño y su encargado hayan aprobado.</dd></div>
+              <div><dt>Llevamos cuentas separadas e informamos</dt><dd>La beca se registra aparte de las donaciones para la guardería y de los gastos de operación, y cada semestre informamos lo recibido y lo gastado.</dd></div>
+            </dl>
+          </div>
+        </section>
+        <section class="ms-join">
+          <div class="wrap ms-col">
+            <h3>¿Nos ayuda a regar?</h3>
+            <p>Buscamos misioneros locales que puedan recomendar a un niño y acompañarlo de cerca. Si conoce a alguien, preséntenos, por favor.</p>
+            <p>Si desea aportar a la beca, escríbanos también.</p>
+            <div class="ms-actions">
+              <button type="button" class="btn btn-primary" data-inquiry-jump="partner">Consultar sobre la beca →</button>
+              <button type="button" class="btn btn-ghost" data-prayer-jump="true">Acompañar en oración</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
          PAGE 4: 통합 블로그 (#page-blog — 말머리 주제 필터 & 사진/이야기 통합)
          ========================================================================== -->
     <div class="page" id="page-blog">
@@ -3127,6 +3337,10 @@
           <div class="donate-note" lang-es>El Proyecto CASA actualmente no es una organización de donación designada, por lo que no podemos emitir recibos deducibles de impuestos. Las donaciones se usan únicamente dentro del propósito indicado, y compartiremos honestamente su uso en nuestro blog.</div>
 
           <div class="donate-choice-grid" id="donate-categories-root"></div>
+
+          <p class="ms-donate" lang-ko>카베카르 어린이의 학업을 돕는 겨자씨 장학금도 준비하고 있습니다. <a href="#scholarship">장학금 알아보기 →</a></p>
+          <p class="ms-donate" lang-en>We are also preparing the Mustard Seed Scholarship to help Cabécar children continue their studies. <a href="#scholarship">About the scholarship →</a></p>
+          <p class="ms-donate" lang-es>También preparamos la Beca Grano de Mostaza para ayudar a los niños cabécares a continuar sus estudios. <a href="#scholarship">Conocer la beca →</a></p>
 
           <ul class="donate-faq" lang-ko>
             <li>각 후원 종류를 누르면 PayPal 일시 후원 · 정기 후원 · 카카오페이·토스 · 계좌이체 · 기도로 함께하기 중 보낼 방법을 고를 수 있습니다.</li>
@@ -3442,6 +3656,7 @@
       homeOrder: [
         { id: 'hero', visible: true },
         { id: 'mission-journey', visible: true },
+        { id: 'scholarship', visible: true },
         { id: 'partner', visible: true },
         { id: 'news-preview', visible: true }
       ],
@@ -4637,7 +4852,7 @@
       if (!Array.isArray(parsed.homeBlocks)) parsed.homeBlocks = [];
       if (!Array.isArray(parsed.aboutBlocks)) parsed.aboutBlocks = [];
       if (!Array.isArray(parsed.homeOrder)) {
-        parsed.homeOrder = ['hero', 'mission-journey', 'partner', 'news-preview'].map(function (id) {
+        parsed.homeOrder = ['hero', 'mission-journey', 'scholarship', 'partner', 'news-preview'].map(function (id) {
           return { id: id, visible: true };
         });
         parsed.homeBlocks.forEach(function (b) { parsed.homeOrder.push({ id: b.id, visible: true }); });
@@ -4654,6 +4869,11 @@
         } else if (!parsed.homeOrder.some(function (e) { return e.id === 'mission-journey'; })) {
           parsed.homeOrder.push({ id: 'mission-journey', visible: true });
         }
+      }
+      /* 2027-01-02: 겨자씨 장학금 섹션 — 이전에 저장된 순서에는 없으므로 동역 요청 배너 앞에 넣음 */
+      if (!parsed.homeOrder.some(function (e) { return e.id === 'scholarship'; })) {
+        const partnerIdx = parsed.homeOrder.findIndex(function (e) { return e.id === 'partner'; });
+        parsed.homeOrder.splice(partnerIdx === -1 ? parsed.homeOrder.length : partnerIdx, 0, { id: 'scholarship', visible: true });
       }
       if (!Array.isArray(parsed.aboutOrder)) {
         parsed.aboutOrder = ['mission-vision', 'journey-about', 'faith-summary', 'roadmap'].map(function (id) {
@@ -4930,7 +5150,7 @@
        ========================================================================== */
     (function () {
       const LANGS = ['ko', 'en', 'es'];
-      const PAGES = ['home', 'faith', 'about', 'blog', 'donate', 'contact'];
+      const PAGES = ['home', 'faith', 'about', 'scholarship', 'blog', 'donate', 'contact'];
       let activeBlogCategory = 'all';
       let activeInquiryType = 'prayer';
       let toastTimer = null;
@@ -6344,7 +6564,7 @@
         if (liveLoading) return liveLoading;
         liveLoading = new Promise(function (resolve, reject) {
           const s = document.createElement('script');
-          s.src = 'casa-live-edit.js?v=20261220';
+          s.src = 'casa-live-edit.js?v=20270102';
           s.onload = resolve;
           s.onerror = function () { liveLoading = null; reject(new Error('편집 화면 파일을 불러오지 못했습니다')); };
           document.head.appendChild(s);
@@ -6891,6 +7111,7 @@
         home: [
           { id: 'hero', label: '히어로 배너' },
           { id: 'mission-journey', label: '사역 여정과 계획' },
+          { id: 'scholarship', label: '겨자씨 장학금' },
           { id: 'partner', label: '동역 요청 배너' },
           { id: 'news-preview', label: '블로그 미리보기' }
         ],

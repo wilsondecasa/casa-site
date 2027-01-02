@@ -435,7 +435,7 @@
     S.plus.hidden = r.bottom > fr.height + 10 || r.bottom < 0;
   }
   function hideSecTools() { if (secTools) secTools.hidden = true; if (S && S.plus) S.plus.hidden = true; secFor = null; }
-  var LABELS = { hero: '히어로 배너', 'mission-journey': '사역 여정과 계획', partner: '동역 요청 배너', 'news-preview': '블로그 미리보기',
+  var LABELS = { hero: '히어로 배너', 'mission-journey': '사역 여정과 계획', scholarship: '겨자씨 장학금', partner: '동역 요청 배너', 'news-preview': '블로그 미리보기',
     'mission-vision': '비전과 미션', 'journey-about': '준비 여정', 'faith-summary': '신앙고백 요약', roadmap: '로드맵' };
   function sectionLabel(id) { return LABELS[id] || id; }
   function onSecTool(e) {
