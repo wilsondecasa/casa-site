@@ -3968,7 +3968,7 @@
           },
           badge: null,
           use: [],
-          paypalOnce: '',
+          paypalOnce: 'https://www.paypal.com/ncp/payment/5YEXRQZLXE988',
           paypalMonthly: ''
         },
         {
@@ -4926,6 +4926,13 @@
           if (bannerText[l] === oldPaths[l]) bannerText[l] = DEFAULT_SITE_DATA.partnerBanner.textHtml[l];
         });
       }
+      /* 장학기금 링크가 빈 채로 저장되어 있으면 기본 링크로 채움 */
+      (parsed.donateCategories || []).forEach(function (c) {
+        if (c.id !== 'scholarship') return;
+        const fundDefault = DEFAULT_SITE_DATA.donateCategories.find(function (d) { return d.id === 'scholarship'; });
+        if (!c.paypalOnce) c.paypalOnce = fundDefault.paypalOnce;
+        if (!c.paypalMonthly) c.paypalMonthly = fundDefault.paypalMonthly;
+      });
       if (!Array.isArray(parsed.aboutOrder)) {
         parsed.aboutOrder = ['mission-vision', 'journey-about', 'faith-summary', 'roadmap'].map(function (id) {
           return { id: id, visible: id !== 'faith-summary' };
