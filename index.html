@@ -2352,11 +2352,11 @@
     .ms-promises dd { margin: 6px 0 0; color: var(--heading); word-break: keep-all; }
     .ms-join { background: var(--green-tint); padding: 64px 0; }
     .ms-join h3 { margin-top: 0; }
+    .inquiry-hint { margin: 10px 0 22px; padding: 16px 18px; background: var(--green-tint); border-radius: var(--radius-m); }
+    .inquiry-hint p { color: var(--heading); font-size: 14.5px; line-height: 1.8; word-break: keep-all; }
     .ms-home { background: var(--green-tint); padding: 72px 0; text-align: center; }
     .ms-home h2 { color: var(--green-deep); font-size: clamp(26px, 3.4vw, 36px); }
     .ms-home p { max-width: 34em; margin: 14px auto 28px; color: var(--heading); font-size: 16.5px; word-break: keep-all; }
-    .ms-donate { margin-top: 32px; text-align: center; color: var(--heading); }
-    .ms-donate a { color: var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
     @media (max-width: 600px) {
       .ms-intro { padding: 60px 0; }
       .ms-facts > div { grid-template-columns: 1fr; gap: 2px; }
@@ -3152,7 +3152,7 @@
             <p>이 장학금의 씨앗은 저희 커피 매장의 작은 모금함입니다. 손님들이 커피를 마시고 조금씩 넣어 주신 마음을 한 아이를 위해 귀하게 씁니다.</p>
             <h3>아이는 이렇게 정합니다</h3>
             <ol class="ms-steps">
-              <li>현지 선교사가 배우려는 열정이 많은 아이를 추천합니다.</li>
+              <li>현지 선교사가 배우려는 열정이 많은 아이를 추천하거나, 장학금을 받고 싶은 분이 직접 신청합니다.</li>
               <li>배우고 싶은 마음과 가정 형편, 학교까지의 거리를 살펴 선교사와 CASA가 함께 정합니다.</li>
               <li>보호자와 아이가 내용을 이해하고 함께 동의해야 합니다.</li>
             </ol>
@@ -3163,14 +3163,19 @@
               <div><dt>아이를 지킵니다</dt><dd>아이의 이름과 마을을 공개하지 않습니다. 사진은 보호자와 아이가 함께 동의한 것만 씁니다.</dd></div>
               <div><dt>따로 관리하고 알립니다</dt><dd>장학금은 데이케어센터 후원금이나 운영비와 나누어 기록하고, 학기마다 받은 돈과 쓴 돈을 알립니다.</dd></div>
             </dl>
+            <h3>장학금을 받고 싶으신가요</h3>
+            <p>장학금을 받고 싶은 어린이와 가정, 아이를 추천하고 싶은 분 누구나 신청하실 수 있습니다.</p>
+            <div class="ms-actions">
+              <button type="button" class="btn btn-primary" data-inquiry-jump="scholarship">장학금 신청하기 →</button>
+            </div>
           </div>
         </section>
         <section class="ms-join">
           <div class="wrap ms-col">
             <h3>함께 물을 주시겠습니까</h3>
-            <p>아이를 추천하고 곁에서 돌봐 주실 현지 선교사님, 장학금에 마음을 보태고 싶으신 분 모두 편하게 연락 주세요.</p>
+            <p>장학기금으로 아이의 학업을 함께 도우실 수 있습니다. 기도로도 함께해 주세요.</p>
             <div class="ms-actions">
-              <button type="button" class="btn btn-primary" data-inquiry-jump="partner">장학금 문의하기 →</button>
+              <a class="btn btn-primary" href="#donate">장학기금 후원하기 →</a>
               <button type="button" class="btn btn-ghost" data-prayer-jump="true">기도로 함께하기</button>
             </div>
           </div>
@@ -3196,7 +3201,7 @@
             <p>The seed of this scholarship is a small donation box in our coffee shop. Our customers put in a little at a time as they enjoy their coffee, and we use it with care for one child.</p>
             <h3>How the child is chosen</h3>
             <ol class="ms-steps">
-              <li>A local missionary recommends a child who is eager to learn.</li>
+              <li>A local missionary recommends a child who is eager to learn, or those who would like the scholarship apply directly.</li>
               <li>The missionary and CASA decide together, considering the child’s desire to learn, the family’s situation and the distance to school.</li>
               <li>The child and the guardian must both understand the scholarship and agree to it.</li>
             </ol>
@@ -3207,14 +3212,19 @@
               <div><dt>We protect the child</dt><dd>We do not make the child’s name or village public. We use only photos that both the guardian and the child have agreed to.</dd></div>
               <div><dt>We keep it separate and report</dt><dd>Scholarship funds are recorded apart from daycare center donations and running costs, and each semester we share what was received and spent.</dd></div>
             </dl>
+            <h3>Would you like to receive the scholarship?</h3>
+            <p>Any child or family who would like the scholarship, or anyone who would like to recommend a child, is welcome to apply.</p>
+            <div class="ms-actions">
+              <button type="button" class="btn btn-primary" data-inquiry-jump="scholarship">Apply for the scholarship →</button>
+            </div>
           </div>
         </section>
         <section class="ms-join">
           <div class="wrap ms-col">
             <h3>Will you water with us?</h3>
-            <p>If you are a local missionary who could recommend a child and care for that child up close, or if you would like to add to the scholarship, please write to us.</p>
+            <p>You can help a child keep studying by giving to the scholarship fund. Please join us in prayer too.</p>
             <div class="ms-actions">
-              <button type="button" class="btn btn-primary" data-inquiry-jump="partner">Ask about the scholarship →</button>
+              <a class="btn btn-primary" href="#donate">Give to the scholarship fund →</a>
               <button type="button" class="btn btn-ghost" data-prayer-jump="true">Join in prayer</button>
             </div>
           </div>
@@ -3240,7 +3250,7 @@
             <p>La semilla de esta beca es una pequeña alcancía en nuestra tienda de café. Nuestros clientes dejan un poco cada vez que toman café, y lo usamos con mucho cuidado para un niño.</p>
             <h3>Cómo se elige al niño</h3>
             <ol class="ms-steps">
-              <li>Un misionero local recomienda a un niño con muchas ganas de aprender.</li>
+              <li>Un misionero local recomienda a un niño con muchas ganas de aprender, o quienes desean la beca la solicitan directamente.</li>
               <li>El misionero y CASA deciden juntos, considerando el deseo de aprender, la situación de la familia y la distancia a la escuela.</li>
               <li>El niño y su encargado deben comprender la beca y dar ambos su consentimiento.</li>
             </ol>
@@ -3251,14 +3261,19 @@
               <div><dt>Protegemos al niño</dt><dd>No hacemos público el nombre del niño ni el de su comunidad. Usamos únicamente las fotos que el niño y su encargado hayan aprobado.</dd></div>
               <div><dt>Llevamos cuentas separadas e informamos</dt><dd>La beca se registra aparte de las donaciones para la guardería y de los gastos de operación, y cada semestre informamos lo recibido y lo gastado.</dd></div>
             </dl>
+            <h3>¿Desea recibir la beca?</h3>
+            <p>Pueden solicitarla los niños y las familias que deseen la beca, y también quien quiera recomendar a un niño.</p>
+            <div class="ms-actions">
+              <button type="button" class="btn btn-primary" data-inquiry-jump="scholarship">Solicitar la beca →</button>
+            </div>
           </div>
         </section>
         <section class="ms-join">
           <div class="wrap ms-col">
             <h3>¿Nos ayuda a regar?</h3>
-            <p>Si usted es misionero local y puede recomendar a un niño y acompañarlo de cerca, o si desea aportar a la beca, escríbanos.</p>
+            <p>Puede ayudar a un niño a seguir estudiando con una donación al fondo de la beca. Acompáñenos también en oración.</p>
             <div class="ms-actions">
-              <button type="button" class="btn btn-primary" data-inquiry-jump="partner">Consultar sobre la beca →</button>
+              <a class="btn btn-primary" href="#donate">Donar al fondo de la beca →</a>
               <button type="button" class="btn btn-ghost" data-prayer-jump="true">Acompañar en oración</button>
             </div>
           </div>
@@ -3320,9 +3335,9 @@
             <div class="rule-title" lang-ko>후원 종류</div>
             <div class="rule-title" lang-en>Ways to Give</div>
             <div class="rule-title" lang-es>Formas de donar</div>
-            <p lang-ko>어떤 마음으로 함께하고 싶으신가요? 세 가지 길이 있습니다.</p>
-            <p lang-en>How would you like to join us? There are three paths.</p>
-            <p lang-es>¿Cómo le gustaría unirse a nosotros? Hay tres caminos.</p>
+            <p lang-ko>어떤 마음으로 함께하고 싶으신가요? 네 가지 길이 있습니다.</p>
+            <p lang-en>How would you like to join us? There are four paths.</p>
+            <p lang-es>¿Cómo le gustaría unirse a nosotros? Hay cuatro caminos.</p>
           </div>
 
           <div class="donate-note" lang-ko>현재 프로젝트 카사는 지정기부금단체가 아니어서 후원금 영수증(세액공제)을 발급할 수 없습니다. 후원금은 아래에 안내한 목적 안에서 사용하고, 쓰임은 블로그 소식으로 정직하게 나누겠습니다.</div>
@@ -3331,9 +3346,6 @@
 
           <div class="donate-choice-grid" id="donate-categories-root"></div>
 
-          <p class="ms-donate" lang-ko>겨자씨 장학금은 카베카르 어린이의 학업을 돕습니다. <a href="#scholarship">장학금 알아보기 →</a></p>
-          <p class="ms-donate" lang-en>The Mustard Seed Scholarship helps Cabécar children continue their studies. <a href="#scholarship">About the scholarship →</a></p>
-          <p class="ms-donate" lang-es>La Beca Grano de Mostaza ayuda a los niños cabécares a continuar sus estudios. <a href="#scholarship">Conocer la beca →</a></p>
 
           <ul class="donate-faq" lang-ko>
             <li>각 후원 종류를 누르면 PayPal 일시 후원 · 정기 후원 · 카카오페이·토스 · 계좌이체 · 기도로 함께하기 중 보낼 방법을 고를 수 있습니다.</li>
@@ -3444,8 +3456,14 @@
               <select id="inquiry-type-select">
                 <option value="prayer">기도로 함께하기</option>
                 <option value="partner">후원·동역 문의</option>
+                <option value="scholarship">장학금 신청</option>
                 <option value="general">일반 문의</option>
               </select>
+              <div class="inquiry-hint" id="inquiry-scholarship-hint" hidden>
+                <p lang-ko>겨자씨 장학금을 받고 싶은 분이 신청하는 곳입니다. 아래 메시지 칸에 사시는 지역, 아이의 나이와 학년, 장학금이 필요한 까닭, 연락받으실 방법을 적어 주세요. 아이의 이름은 아직 적지 않으셔도 됩니다. 어린이는 보호자와 함께 신청해 주세요.</p>
+                <p lang-en>This is where you apply to receive the Mustard Seed Scholarship. In the message box below, please tell us the area where you live, the child’s age and grade, why the scholarship is needed, and how we can reach you. You do not need to write the child’s name yet. Children, please apply together with a parent or guardian.</p>
+                <p lang-es>Aquí puede solicitar la Beca Grano de Mostaza. En el mensaje, cuéntenos la zona donde vive, la edad y el grado del niño, por qué necesita la beca y cómo podemos comunicarnos con usted. Todavía no hace falta escribir el nombre del niño. Si es menor de edad, haga la solicitud junto con su encargado.</p>
+              </div>
             </div>
 
             <!-- 단일 통합 입력 폼 (언어 전환 시 작성 중인 내용 보존) -->
@@ -3560,6 +3578,11 @@
             <span lang-ko><span class="k">기도 동역</span><span class="d">기도 제목 나눔, 기도 소식 받기</span></span>
             <span lang-en><span class="k">Prayer</span><span class="d">Share a prayer request, receive prayer updates</span></span>
             <span lang-es><span class="k">Oración</span><span class="d">Compartir peticiones, recibir noticias de oración</span></span>
+          </button></li>
+          <li><button type="button" data-inquiry-jump="scholarship">
+            <span lang-ko><span class="k">장학금 신청</span><span class="d">겨자씨 장학금을 받고 싶은 분</span></span>
+            <span lang-en><span class="k">Scholarship</span><span class="d">Apply to receive the Mustard Seed Scholarship</span></span>
+            <span lang-es><span class="k">Beca</span><span class="d">Solicitar la Beca Grano de Mostaza</span></span>
           </button></li>
           <li><button type="button" data-inquiry-jump="general">
             <span lang-ko><span class="k">일반 문의</span><span class="d">사역 소개, 방문, 그 밖의 모든 문의</span></span>
@@ -3825,9 +3848,9 @@
       partnerBanner: {
         headingHtml: { ko: '함께 동역해주세요', en: 'Partner With Us', es: 'Sea nuestro compañero' },
         textHtml: {
-          ko: '어린이 후원 · 데이케어센터 설립 후원 · 동역후원,<br>세 가지 길로 그리스도의 사랑을 나누는 청지기가 되어주세요.',
-          en: 'Children’s Sponsorship · Daycare Center Founding Fund · Partner Support —<br>become a steward who shares Christ’s love through one of these three paths.',
-          es: 'Patrocinio infantil · Fondo fundacional del centro de cuidado diario · Apoyo de socios —<br>conviértase en un mayordomo que comparte el amor de Cristo a través de uno de estos tres caminos.'
+          ko: '어린이 후원 · 장학기금 · 데이케어센터 설립 후원 · 동역후원,<br>네 가지 길로 그리스도의 사랑을 나누는 청지기가 되어주세요.',
+          en: 'Children’s Sponsorship · Scholarship Fund · Daycare Center Founding Fund · Partner Support —<br>become a steward who shares Christ’s love through one of these four paths.',
+          es: 'Patrocinio infantil · Fondo de la beca · Fondo fundacional del centro de cuidado diario · Apoyo de socios —<br>conviértase en un mayordomo que comparte el amor de Cristo a través de uno de estos cuatro caminos.'
         }
       },
 
@@ -3927,6 +3950,26 @@
           ],
           paypalOnce: 'https://www.paypal.com/ncp/payment/REWK2YKDTDKH6',
           paypalMonthly: 'https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-6P0596328N956462PNMAZYYY'
+        },
+        {
+          id: 'scholarship',
+          icon: '<path d="M2.5 9.5 12 5l9.5 4.5L12 14 2.5 9.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.5 11.5V16c3 2.6 8 2.6 11 0v-4.5M21.5 9.5V15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+          featured: false,
+          title: { ko: '겨자씨 장학기금', en: 'Mustard Seed Scholarship Fund', es: 'Fondo de la Beca Grano de Mostaza' },
+          tagline: {
+            ko: '작은 씨앗으로 아이의 꿈을 심어주세요.',
+            en: 'Plant a small seed for a child’s dream.',
+            es: 'Siembre una pequeña semilla para el sueño de un niño.'
+          },
+          desc: {
+            ko: '카베카르 어린이가 학업을 이어 가도록 돕는 장학금에 쓰입니다. 데이케어센터 후원금이나 운영비와 나누어 기록합니다.',
+            en: 'Used for the scholarship that helps Cabécar children continue their studies. It is recorded apart from daycare center donations and running costs.',
+            es: 'Se usa para la beca que ayuda a los niños cabécares a continuar sus estudios. Se registra aparte de las donaciones para el centro de cuidado diario y de los gastos de operación.'
+          },
+          badge: null,
+          use: [],
+          paypalOnce: '',
+          paypalMonthly: ''
         },
         {
           id: 'partner',
@@ -4868,6 +4911,21 @@
         const partnerIdx = parsed.homeOrder.findIndex(function (e) { return e.id === 'partner'; });
         parsed.homeOrder.splice(partnerIdx === -1 ? parsed.homeOrder.length : partnerIdx, 0, { id: 'scholarship', visible: true });
       }
+      /* 2027-01-02: 겨자씨 장학기금 카드 — 저장된 데이터에 없으면 어린이 후원 뒤에 넣고, 손대지 않은 "세 가지 길" 문구도 네 가지로 맞춤 */
+      if (Array.isArray(parsed.donateCategories) && !parsed.donateCategories.some(function (c) { return c.id === 'scholarship'; })) {
+        const childIdx = parsed.donateCategories.findIndex(function (c) { return c.id === 'children'; });
+        const fundCat = DEFAULT_SITE_DATA.donateCategories.find(function (c) { return c.id === 'scholarship'; });
+        parsed.donateCategories.splice(childIdx === -1 ? parsed.donateCategories.length : childIdx + 1, 0, JSON.parse(JSON.stringify(fundCat)));
+        const oldPaths = {
+          ko: '어린이 후원 · 데이케어센터 설립 후원 · 동역후원,<br>세 가지 길로 그리스도의 사랑을 나누는 청지기가 되어주세요.',
+          en: 'Children’s Sponsorship · Daycare Center Founding Fund · Partner Support —<br>become a steward who shares Christ’s love through one of these three paths.',
+          es: 'Patrocinio infantil · Fondo fundacional del centro de cuidado diario · Apoyo de socios —<br>conviértase en un mayordomo que comparte el amor de Cristo a través de uno de estos tres caminos.'
+        };
+        const bannerText = parsed.partnerBanner && parsed.partnerBanner.textHtml;
+        if (bannerText) Object.keys(oldPaths).forEach(function (l) {
+          if (bannerText[l] === oldPaths[l]) bannerText[l] = DEFAULT_SITE_DATA.partnerBanner.textHtml[l];
+        });
+      }
       if (!Array.isArray(parsed.aboutOrder)) {
         parsed.aboutOrder = ['mission-vision', 'journey-about', 'faith-summary', 'roadmap'].map(function (id) {
           return { id: id, visible: id !== 'faith-summary' };
@@ -5551,6 +5609,15 @@
         const prayerLabel = { ko: '기도로 함께하기 →', en: 'Join in Prayer →', es: 'Acompañar en oración →' }[lang];
         const comingSoonLabel = { ko: '준비 중', en: 'Coming Soon', es: 'Próximamente' }[lang];
 
+        const aboutFundLabel = { ko: '장학금 알아보기 →', en: 'About the scholarship →', es: 'Conocer la beca →' }[lang];
+        const askLabel = { ko: '보내는 방법 문의하기 →', en: 'Ask how to give →', es: 'Consultar cómo donar →' }[lang];
+        /* 링크가 아직 없는 후원(관리자 "후원 카드"에서 입력 전)은 "준비 중"으로 표시 */
+        const paypalHtml = function (url, label) {
+          return url
+            ? '<a class="dc-method" href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + '</a>'
+            : '<div class="dc-method disabled">' + label.replace(' →', '') + ' <span class="dc-badge">' + comingSoonLabel + '</span></div>';
+        };
+
         el.innerHTML = SITE_DATA.donateCategories.map(function (cat) {
           const useHtml = (cat.use || []).map(function (u) {
             return '<p class="dc-use">' + u[lang] + '</p>';
@@ -5576,11 +5643,13 @@
                 '<div class="dc-toggle-hint"><span class="closed-label">' + seeWaysLabel + '</span><span class="open-label">' + hideLabel + '</span></div>' +
               '</summary>' +
               '<div class="dc-methods">' +
-                '<a class="dc-method" href="' + cat.paypalOnce + '" target="_blank" rel="noopener noreferrer">' + onceLabel + '</a>' +
-                '<a class="dc-method" href="' + cat.paypalMonthly + '" target="_blank" rel="noopener noreferrer">' + monthlyLabel + '</a>' +
+                paypalHtml(cat.paypalOnce, onceLabel) +
+                paypalHtml(cat.paypalMonthly, monthlyLabel) +
                 kakaoTossHtml +
                 bankHtml +
+                (!cat.paypalOnce && !cat.paypalMonthly ? '<button type="button" class="dc-method" data-inquiry-jump="partner">' + askLabel + '</button>' : '') +
                 '<button type="button" class="dc-method" data-prayer-jump="true">' + prayerLabel + '</button>' +
+                (cat.id === 'scholarship' ? '<a class="dc-method" href="#scholarship">' + aboutFundLabel + '</a>' : '') +
               '</div>' +
             '</details>'
           );
@@ -6013,6 +6082,11 @@
             en: 'Write your question about sponsorship or partnership.',
             es: 'Escriba su consulta sobre patrocinio o colaboración.'
           },
+          scholarship: {
+            ko: '사시는 지역, 아이의 나이와 학년, 장학금이 필요한 까닭을 적어주세요.',
+            en: 'Tell us your area, the child’s age and grade, and why the scholarship is needed.',
+            es: 'Cuéntenos su zona, la edad y el grado del niño, y por qué necesita la beca.'
+          },
           general: {
             ko: '궁금하신 점이나 전하실 말씀을 자유롭게 적어주세요.',
             en: 'Write your message or question here.',
@@ -6029,6 +6103,7 @@
           const inquiryLabels = {
             prayer: { ko: '기도로 함께하기', en: 'Join in Prayer', es: 'Acompañar en oración' },
             partner: { ko: '후원·동역 문의', en: 'Partnership', es: 'Patrocinio' },
+            scholarship: { ko: '장학금 신청', en: 'Scholarship Application', es: 'Solicitud de beca' },
             general: { ko: '일반 문의', en: 'General Inquiry', es: 'Consulta general' }
           };
           Array.prototype.forEach.call(inquirySelect.options, function (opt) {
@@ -6036,6 +6111,7 @@
             if (labelSet) opt.textContent = labelSet[lang];
           });
           inquirySelect.value = activeInquiryType;
+          document.getElementById('inquiry-scholarship-hint').hidden = activeInquiryType !== 'scholarship';
         }
       }
 
@@ -6111,6 +6187,7 @@
         const categoryPrefix = {
           prayer: '[CASA 기도동역]',
           partner: '[CASA 후원·동역문의]',
+          scholarship: '[CASA 장학금신청]',
           general: '[CASA 일반문의]'
         }[activeInquiryType] || '[CASA 문의]';
 
@@ -6227,9 +6304,9 @@
         if (type === 'privacy') {
           titleEl.textContent = { ko: '개인정보처리방침', en: 'Privacy Policy', es: 'Política de privacidad' }[lang];
           bodyEl.innerHTML = {
-            ko: '<p style="font-size:14.5px;line-height:1.8;">프로젝트 카사(CASA)는 문의하기 및 기도 동역 접수를 위해 필요한 최소한의 정보(이름, 이메일, 메시지 내용)만을 수집하며, 답변 및 사역 소식 안내 외의 다른 목적으로 제3자에게 제공하지 않습니다. 관련 문의는 <b>wilsondecasa@gmail.com</b>으로 연락해 주시기 바랍니다.</p>',
-            en: '<p style="font-size:14.5px;line-height:1.8;">Project CASA collects only the minimum information (name, email, and message) voluntarily submitted through our contact form to reply to inquiries and prayer partnerships. We never sell or share personal data with third parties. Contact: <b>wilsondecasa@gmail.com</b>.</p>',
-            es: '<p style="font-size:14.5px;line-height:1.8;">El Proyecto CASA recopila únicamente la información mínima (nombre, correo y mensaje) enviada voluntariamente para responder a sus consultas. Nunca compartimos sus datos con terceros. Contacto: <b>wilsondecasa@gmail.com</b>.</p>'
+            ko: '<p style="font-size:14.5px;line-height:1.8;">프로젝트 카사(CASA)는 문의하기, 기도 동역, 장학금 신청 접수를 위해 필요한 최소한의 정보(이름, 이메일, 메시지 내용)만을 수집하며, 답변 및 사역 소식 안내 외의 다른 목적으로 제3자에게 제공하지 않습니다. 관련 문의는 <b>wilsondecasa@gmail.com</b>으로 연락해 주시기 바랍니다.</p>',
+            en: '<p style="font-size:14.5px;line-height:1.8;">Project CASA collects only the minimum information (name, email, and message) voluntarily submitted through our contact form to reply to inquiries, prayer partnerships, and scholarship applications. We never sell or share personal data with third parties. Contact: <b>wilsondecasa@gmail.com</b>.</p>',
+            es: '<p style="font-size:14.5px;line-height:1.8;">El Proyecto CASA recopila únicamente la información mínima (nombre, correo y mensaje) enviada voluntariamente para responder a sus consultas y solicitudes de beca. Nunca compartimos sus datos con terceros. Contacto: <b>wilsondecasa@gmail.com</b>.</p>'
           }[lang];
         } else {
           titleEl.textContent = { ko: '이용약관', en: 'Terms of Use', es: 'Términos de uso' }[lang];
