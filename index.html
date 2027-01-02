@@ -2341,7 +2341,17 @@
     .ms-facts > div { display: grid; grid-template-columns: 8em 1fr; gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--border); }
     .ms-facts dt { font-weight: 700; color: var(--green-deep); }
     .ms-facts dd { margin: 0; color: var(--heading); font-size: 16.5px; line-height: 1.9; word-break: keep-all; }
-    .ms-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+    .ms-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .ms-col h3 { margin: 64px 0 18px; font-size: 24px; line-height: 1.45; color: var(--green-deep); }
+    .ms-col p { margin-bottom: 14px; color: var(--heading); font-size: 16.5px; line-height: 1.9; word-break: keep-all; }
+    .ms-steps { margin: 0; padding-left: 1.5em; color: var(--heading); font-size: 16.5px; }
+    .ms-steps li { padding: 6px 0 6px 6px; word-break: keep-all; }
+    .ms-steps li::marker { color: var(--green); font-weight: 700; }
+    .ms-promises { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 30px 44px; }
+    .ms-promises dt { font-weight: 700; color: var(--green-deep); }
+    .ms-promises dd { margin: 6px 0 0; color: var(--heading); word-break: keep-all; }
+    .ms-join { background: var(--green-tint); padding: 64px 0; }
+    .ms-join h3 { margin-top: 0; }
     .ms-home { background: var(--green-tint); padding: 72px 0; text-align: center; }
     .ms-home h2 { color: var(--green-deep); font-size: clamp(26px, 3.4vw, 36px); }
     .ms-home p { max-width: 34em; margin: 14px auto 28px; color: var(--heading); font-size: 16.5px; word-break: keep-all; }
@@ -2350,7 +2360,8 @@
     @media (max-width: 600px) {
       .ms-intro { padding: 60px 0; }
       .ms-facts > div { grid-template-columns: 1fr; gap: 2px; }
-        .ms-actions .btn { width: 100%; }
+        .ms-promises { grid-template-columns: 1fr; gap: 24px; }
+      .ms-actions .btn { width: 100%; }
     }
 
     /* ==========================================================================
@@ -3109,7 +3120,7 @@
 
     <!-- ==========================================================================
          PAGE 3-2: 겨자씨 장학금 (#scholarship) — 2027-01-02. 글은 장학금 제안서를 홈페이지 독자에 맞게 줄인 것.
-         사용자 결정: 무엇인지·무엇을 위해·어떻게만 적고, 시작 시기나 준비 상황은 적지 않음.
+         사용자 결정: 언제 시작한다는 계획이나 준비 상황은 적지 않음.
          제안서를 고치면 세 언어 글을 여기도 함께 고칠 것.
          ========================================================================== -->
     <div class="page" id="page-scholarship">
@@ -3136,6 +3147,28 @@
               <div><dt>누구에게</dt><dd>학업을 이어 가고 싶은 열정이 많은 카베카르 어린이에게 드립니다.</dd></div>
               <div><dt>어떻게</dt><dd>커피 매장의 모금함과 후원으로 모은 장학금을 현지 선교사를 통해 전합니다. 한 아이를 한 학기씩 도우며, 학업에 필요한 것을 지원합니다.</dd></div>
             </dl>
+            <h3>겨자씨라는 이름</h3>
+            <p>겨자씨는 아주 작지만, 자라면 새들이 깃드는 나무가 됩니다(마태복음 13장 31~32절).</p>
+            <p>이 장학금의 씨앗은 저희 커피 매장의 작은 모금함입니다. 손님들이 커피를 마시고 조금씩 넣어 주신 마음을 한 아이를 위해 귀하게 씁니다.</p>
+            <h3>아이는 이렇게 정합니다</h3>
+            <ol class="ms-steps">
+              <li>현지 선교사가 배우려는 열정이 많은 아이를 추천합니다.</li>
+              <li>배우고 싶은 마음과 가정 형편, 학교까지의 거리를 살펴 선교사와 CASA가 함께 정합니다.</li>
+              <li>보호자와 아이가 내용을 이해하고 함께 동의해야 합니다.</li>
+            </ol>
+            <h3>저희의 약속</h3>
+            <dl class="ms-promises">
+              <div><dt>모인 만큼 약속합니다</dt><dd>모인 금액으로 도울 수 있는 것만 아이에게 약속합니다.</dd></div>
+              <div><dt>약속은 지킵니다</dt><dd>한번 약속한 장학금은 끝까지 책임집니다.</dd></div>
+              <div><dt>아이를 지킵니다</dt><dd>아이의 이름과 마을을 공개하지 않습니다. 사진은 보호자와 아이가 함께 동의한 것만 씁니다.</dd></div>
+              <div><dt>따로 관리하고 알립니다</dt><dd>장학금은 데이케어센터 후원금이나 운영비와 나누어 기록하고, 학기마다 받은 돈과 쓴 돈을 알립니다.</dd></div>
+            </dl>
+          </div>
+        </section>
+        <section class="ms-join">
+          <div class="wrap ms-col">
+            <h3>함께 물을 주시겠습니까</h3>
+            <p>아이를 추천하고 곁에서 돌봐 주실 현지 선교사님, 장학금에 마음을 보태고 싶으신 분 모두 편하게 연락 주세요.</p>
             <div class="ms-actions">
               <button type="button" class="btn btn-primary" data-inquiry-jump="partner">장학금 문의하기 →</button>
               <button type="button" class="btn btn-ghost" data-prayer-jump="true">기도로 함께하기</button>
@@ -3158,6 +3191,28 @@
               <div><dt>For whom</dt><dd>Cabécar children with a strong desire to keep studying.</dd></div>
               <div><dt>How</dt><dd>Gifts from our coffee shop donation box and from supporters reach the child through local missionaries. We help one child, one semester at a time, with what the child needs for school.</dd></div>
             </dl>
+            <h3>Why a mustard seed</h3>
+            <p>A mustard seed is very small, but it grows into a tree where birds make their home (Matthew 13:31–32).</p>
+            <p>The seed of this scholarship is a small donation box in our coffee shop. Our customers put in a little at a time as they enjoy their coffee, and we use it with care for one child.</p>
+            <h3>How the child is chosen</h3>
+            <ol class="ms-steps">
+              <li>A local missionary recommends a child who is eager to learn.</li>
+              <li>The missionary and CASA decide together, considering the child’s desire to learn, the family’s situation and the distance to school.</li>
+              <li>The child and the guardian must both understand the scholarship and agree to it.</li>
+            </ol>
+            <h3>Our promises</h3>
+            <dl class="ms-promises">
+              <div><dt>We promise only what we have</dt><dd>We promise a child only what the funds gathered can cover.</dd></div>
+              <div><dt>We keep our promise</dt><dd>Once we have promised a scholarship, we carry it through to the end.</dd></div>
+              <div><dt>We protect the child</dt><dd>We do not make the child’s name or village public. We use only photos that both the guardian and the child have agreed to.</dd></div>
+              <div><dt>We keep it separate and report</dt><dd>Scholarship funds are recorded apart from daycare center donations and running costs, and each semester we share what was received and spent.</dd></div>
+            </dl>
+          </div>
+        </section>
+        <section class="ms-join">
+          <div class="wrap ms-col">
+            <h3>Will you water with us?</h3>
+            <p>If you are a local missionary who could recommend a child and care for that child up close, or if you would like to add to the scholarship, please write to us.</p>
             <div class="ms-actions">
               <button type="button" class="btn btn-primary" data-inquiry-jump="partner">Ask about the scholarship →</button>
               <button type="button" class="btn btn-ghost" data-prayer-jump="true">Join in prayer</button>
@@ -3180,6 +3235,28 @@
               <div><dt>Para quién</dt><dd>Niños y niñas cabécares con muchas ganas de seguir estudiando.</dd></div>
               <div><dt>Cómo</dt><dd>Lo reunido en la alcancía de nuestra tienda de café y las donaciones llegan al niño por medio de misioneros locales. Ayudamos a un niño, un semestre a la vez, con lo que necesita para estudiar.</dd></div>
             </dl>
+            <h3>Por qué un grano de mostaza</h3>
+            <p>El grano de mostaza es muy pequeño, pero crece hasta ser un árbol donde anidan las aves (Mateo 13:31-32).</p>
+            <p>La semilla de esta beca es una pequeña alcancía en nuestra tienda de café. Nuestros clientes dejan un poco cada vez que toman café, y lo usamos con mucho cuidado para un niño.</p>
+            <h3>Cómo se elige al niño</h3>
+            <ol class="ms-steps">
+              <li>Un misionero local recomienda a un niño con muchas ganas de aprender.</li>
+              <li>El misionero y CASA deciden juntos, considerando el deseo de aprender, la situación de la familia y la distancia a la escuela.</li>
+              <li>El niño y su encargado deben comprender la beca y dar ambos su consentimiento.</li>
+            </ol>
+            <h3>Nuestros compromisos</h3>
+            <dl class="ms-promises">
+              <div><dt>Prometemos solo lo que tenemos</dt><dd>Nos comprometemos con el niño solo a lo que alcance con lo reunido.</dd></div>
+              <div><dt>Cumplimos lo prometido</dt><dd>Una vez prometida la beca, respondemos por ella hasta el final.</dd></div>
+              <div><dt>Protegemos al niño</dt><dd>No hacemos público el nombre del niño ni el de su comunidad. Usamos únicamente las fotos que el niño y su encargado hayan aprobado.</dd></div>
+              <div><dt>Llevamos cuentas separadas e informamos</dt><dd>La beca se registra aparte de las donaciones para la guardería y de los gastos de operación, y cada semestre informamos lo recibido y lo gastado.</dd></div>
+            </dl>
+          </div>
+        </section>
+        <section class="ms-join">
+          <div class="wrap ms-col">
+            <h3>¿Nos ayuda a regar?</h3>
+            <p>Si usted es misionero local y puede recomendar a un niño y acompañarlo de cerca, o si desea aportar a la beca, escríbanos.</p>
             <div class="ms-actions">
               <button type="button" class="btn btn-primary" data-inquiry-jump="partner">Consultar sobre la beca →</button>
               <button type="button" class="btn btn-ghost" data-prayer-jump="true">Acompañar en oración</button>
